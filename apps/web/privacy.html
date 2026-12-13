@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy — NextShare</title>
-    <meta name="description" content="NextShare Privacy Policy. We do not require accounts, do not track you, do not use analytics cookies, and automatically purge temporary files and code pastes." />
+    <meta name="description"
+        content="NextShare Privacy Policy. We do not require accounts, do not track you, do not use analytics cookies, and automatically purge temporary files and code pastes." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://nextsharebymeet.vercel.app/privacy" />
 
@@ -247,14 +248,15 @@
             <a href="/" class="brand">
                 <div class="brand-icon">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                        <path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5" stroke="#fff" stroke-width="2.8"
+                            stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                 </div>
                 NextShare
             </a>
             <div style="display:flex;gap:16px;align-items:center;">
-                <a href="/terms" style="color:var(--t2);text-decoration:none;font-size:0.85rem;">Terms</a>
-                <a href="/app" class="btn-app">Open App →</a>
+                <a href="/terms.html" style="color:var(--t2);text-decoration:none;font-size:0.85rem;">Terms</a>
+                <a href="/app.html" class="btn-app">Open App →</a>
             </div>
         </div>
     </header>
@@ -266,22 +268,30 @@
 
         <div class="summary-card">
             <h3>TL;DR: The Developer Privacy Promise</h3>
-            <p>NextShare is engineered as a zero-account, zero-tracking, privacy-first developer utility. We do not require signups, we do not track your browsing habits, we do not use marketing trackers or analytics cookies, and all temporary shares are automatically permanently purged upon expiration.</p>
+            <p>NextShare is engineered as a zero-account, zero-tracking, privacy-first developer utility. We do not
+                require signups, we do not track your browsing habits, we do not use marketing trackers or analytics
+                cookies, and all temporary shares are automatically permanently purged upon expiration.</p>
         </div>
 
         <section>
             <h2><span class="num">01</span> Zero Account &amp; No Registration</h2>
-            <p>NextShare operates entirely without user accounts. You will never be asked to provide your name, email address, password, phone number, or payment details. Because we do not have accounts, we have no personal profiles to sell, monetize, leak, or share with data brokers.</p>
+            <p>NextShare operates entirely without user accounts. You will never be asked to provide your name, email
+                address, password, phone number, or payment details. Because we do not have accounts, we have no
+                personal profiles to sell, monetize, leak, or share with data brokers.</p>
         </section>
 
         <section>
             <h2><span class="num">02</span> Data We Collect &amp; Store</h2>
             <p>We only store data strictly required to deliver the core sharing utilities you invoke:</p>
             <ul>
-                <li><strong>Shortened URLs:</strong> Original destination URL, custom or generated short code, click count, and optional expiration timestamp.</li>
-                <li><strong>Shared Files:</strong> Encrypted file payload, original file name, MIME type, file size, optional password hash (Scrypt), download counter, and expiration date.</li>
-                <li><strong>Code Pastes:</strong> Code snippet, language syntax tag, optional title, view count, expiration window, and burn-after-read status.</li>
-                <li><strong>User Feedback (Optional):</strong> If you submit feedback, we record your star rating, optional review comment, optional display name, and tool tag to improve the service.</li>
+                <li><strong>Shortened URLs:</strong> Original destination URL, custom or generated short code, click
+                    count, and optional expiration timestamp.</li>
+                <li><strong>Shared Files:</strong> Encrypted file payload, original file name, MIME type, file size,
+                    optional password hash (Scrypt), download counter, and expiration date.</li>
+                <li><strong>Code Pastes:</strong> Code snippet, language syntax tag, optional title, view count,
+                    expiration window, and burn-after-read status.</li>
+                <li><strong>User Feedback (Optional):</strong> If you submit feedback, we record your star rating,
+                    optional review comment, optional display name, and tool tag to improve the service.</li>
             </ul>
         </section>
 
@@ -289,24 +299,31 @@
             <h2><span class="num">03</span> Automated Data Deletion &amp; Retention</h2>
             <p>All shared assets on NextShare are designed to expire and be permanently scrubbed:</p>
             <div class="code-box">
-• Burn-After-Read Pastes : Destroyed immediately after the 1st view (zero disk/cache retention).
-• Ephemeral Files        : Permanently deleted when max downloads or expiration TTL is hit.
-• Expired Short URLs     : De-indexed from Redis cache and flagged inactive upon expiration.
+                • Burn-After-Read Pastes : Destroyed immediately after the 1st view (zero disk/cache retention).
+                • Ephemeral Files : Permanently deleted when max downloads or expiration TTL is hit.
+                • Expired Short URLs : De-indexed from Redis cache and flagged inactive upon expiration.
             </div>
-            <p>Once a file or paste expires, its raw bytes are unlinked from storage and cannot be restored by anyone, including the NextShare engineering team.</p>
+            <p>Once a file or paste expires, its raw bytes are unlinked from storage and cannot be restored by anyone,
+                including the NextShare engineering team.</p>
         </section>
 
         <section>
             <h2><span class="num">04</span> Security &amp; Encryption Standards</h2>
-            <p>All data in transit is protected using Industry-Standard TLS 1.3 encryption. Passwords applied to files or code pastes are hashed using computationally hardened Scrypt derivation before persistence—passwords are never stored in plaintext.</p>
+            <p>All data in transit is protected using Industry-Standard TLS 1.3 encryption. Passwords applied to files
+                or code pastes are hashed using computationally hardened Scrypt derivation before persistence—passwords
+                are never stored in plaintext.</p>
         </section>
 
         <section>
             <h2><span class="num">05</span> Cookies &amp; Local Storage (Offline PWA)</h2>
-            <p>NextShare does not use third-party tracking cookies, advertising beacons, or surveillance pixels (no Facebook Pixel, no Google Analytics tracking). We use standard browser client storage strictly for functional execution:</p>
+            <p>NextShare does not use third-party tracking cookies, advertising beacons, or surveillance pixels (no
+                Facebook Pixel, no Google Analytics tracking). We use standard browser client storage strictly for
+                functional execution:</p>
             <ul>
-                <li><strong>IndexedDB:</strong> Stores your local offline queue so that links or pastes drafted offline can sync automatically when your device reconnects to the network.</li>
-                <li><strong>LocalStorage:</strong> Saves your local copy history on your device only—this history is never synced to our servers without your action.</li>
+                <li><strong>IndexedDB:</strong> Stores your local offline queue so that links or pastes drafted offline
+                    can sync automatically when your device reconnects to the network.</li>
+                <li><strong>LocalStorage:</strong> Saves your local copy history on your device only—this history is
+                    never synced to our servers without your action.</li>
             </ul>
         </section>
 
@@ -323,21 +340,23 @@
 
         <section>
             <h2><span class="num">07</span> Contact &amp; Data Rights</h2>
-            <p>Under GDPR, CCPA, and global privacy standards, you maintain full rights over your data. If you believe a link, file, or paste contains your intellectual property or sensitive information, contact us for immediate scrubbing at:</p>
+            <p>Under GDPR, CCPA, and global privacy standards, you maintain full rights over your data. If you believe a
+                link, file, or paste contains your intellectual property or sensitive information, contact us for
+                immediate scrubbing at:</p>
             <div class="code-box">
-Project Maintainer : Meet Maru
-GitHub Repository  : https://github.com/ivengexnce/NextShare
-Security &amp; Abuse   : https://github.com/ivengexnce/NextShare/issues
+                Project Maintainer : Meet Maru
+                GitHub Repository : https://github.com/ivengexnce/NextShare
+                Security &amp; Abuse : https://github.com/ivengexnce/NextShare/issues
             </div>
         </section>
     </main>
 
     <footer>
         <div>
-            <a href="/">Home</a>
-            <a href="/app">Web App</a>
-            <a href="/terms">Terms &amp; Conditions</a>
-            <a href="/privacy">Privacy Policy</a>
+            <a href="/index.html">Home</a>
+            <a href="/app.html">Web App</a>
+            <a href="/terms.html">Terms &amp; Conditions</a>
+            <a href="/privacy.html">Privacy Policy</a>
             <a href="https://github.com/ivengexnce/NextShare" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div style="margin-top:12px;">© 2026 NextShare · Built by Meet Maru · MIT License</div>
@@ -345,4 +364,3 @@ Security &amp; Abuse   : https://github.com/ivengexnce/NextShare/issues
 </body>
 
 </html>
-

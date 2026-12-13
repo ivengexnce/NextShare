@@ -2890,7 +2890,7 @@
             }
         }
 
-        
+
         /* ─── WALL OF LOVE / REVIEWS ─── */
         .reviews-wrap {
             max-width: 1160px;
@@ -3973,11 +3973,20 @@
 
 
     <!-- ─── COMMUNITY TESTIMONIALS & ISSUES ─── -->
-    <section id="reviews" style="background:#0C0B0A;border-top:1px solid rgba(255,255,255,0.08);padding:72px 24px;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:#F0EDE8;position:relative;overflow:hidden;">
+    <section id="reviews"
+        style="background:#0C0B0A;border-top:1px solid rgba(255,255,255,0.08);padding:72px 24px;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:#F0EDE8;position:relative;overflow:hidden;">
         <style>
-            #reviews * { box-sizing: border-box; }
-            .cf-wrap { max-width: 1160px; margin: 0 auto; position: relative; z-index: 2; }
-            
+            #reviews * {
+                box-sizing: border-box;
+            }
+
+            .cf-wrap {
+                max-width: 1160px;
+                margin: 0 auto;
+                position: relative;
+                z-index: 2;
+            }
+
             /* Section Header Row (exact screenshot alignment) */
             .cf-header-bar {
                 display: flex;
@@ -3987,6 +3996,7 @@
                 flex-wrap: wrap;
                 gap: 18px;
             }
+
             .cf-title {
                 font-size: clamp(26px, 4vw, 34px);
                 font-weight: 700;
@@ -3995,6 +4005,7 @@
                 letter-spacing: -0.03em;
                 line-height: 1.15;
             }
+
             .cf-sub {
                 font-size: 14px;
                 color: #9CA3AF;
@@ -4002,7 +4013,7 @@
                 line-height: 1.55;
                 max-width: 600px;
             }
-            
+
             /* Carousel Header Controls */
             .cf-header-actions {
                 display: flex;
@@ -4010,6 +4021,7 @@
                 gap: 10px;
                 flex-shrink: 0;
             }
+
             .cf-nav-btn {
                 width: 36px;
                 height: 36px;
@@ -4025,14 +4037,18 @@
                 font-size: 13px;
                 user-select: none;
             }
+
             .cf-nav-btn:hover {
                 background: #1E1D1B;
                 border-color: rgba(99, 102, 241, 0.45);
                 color: #FFFFFF;
                 transform: translateY(-1px);
             }
-            .cf-nav-btn:active { transform: translateY(1px); }
-            
+
+            .cf-nav-btn:active {
+                transform: translateY(1px);
+            }
+
             .cf-app-btn {
                 display: inline-flex;
                 align-items: center;
@@ -4049,6 +4065,7 @@
                 box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
                 white-space: nowrap;
             }
+
             .cf-app-btn:hover {
                 background: #4F46E5;
                 transform: translateY(-1px);
@@ -4063,6 +4080,7 @@
                 mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 1) 36px, rgba(0, 0, 0, 1) calc(100% - 36px), transparent 100%);
                 -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 1) 36px, rgba(0, 0, 0, 1) calc(100% - 36px), transparent 100%);
             }
+
             .cf-scroll-track {
                 display: flex;
                 gap: 18px;
@@ -4074,10 +4092,14 @@
                 cursor: grab;
                 user-select: none;
             }
+
             .cf-scroll-track:active {
                 cursor: grabbing;
             }
-            .cf-scroll-track::-webkit-scrollbar { display: none; }
+
+            .cf-scroll-track::-webkit-scrollbar {
+                display: none;
+            }
 
             /* Testimonial Card */
             .cf-card {
@@ -4094,12 +4116,14 @@
                 position: relative;
                 flex-shrink: 0;
             }
+
             .cf-card:hover {
                 border-color: rgba(99, 102, 241, 0.5);
                 transform: translateY(-4px) scale(1.015);
                 box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(99, 102, 241, 0.25);
                 z-index: 5;
             }
+
             .cf-card-header {
                 display: flex;
                 align-items: center;
@@ -4107,11 +4131,13 @@
                 margin-bottom: 12px;
                 gap: 10px;
             }
+
             .cf-card-user {
                 display: flex;
                 align-items: center;
                 gap: 10px;
             }
+
             .cf-card-avatar {
                 width: 36px;
                 height: 36px;
@@ -4127,17 +4153,20 @@
                 font-family: ui-monospace, monospace;
                 flex-shrink: 0;
             }
+
             .cf-card-name {
                 font-size: 13.5px;
                 font-weight: 600;
                 color: #F0EDE8;
                 line-height: 1.2;
             }
+
             .cf-card-role {
                 font-size: 11px;
                 color: #6B7280;
                 margin-top: 2px;
             }
+
             .cf-card-tool-tag {
                 display: inline-flex;
                 align-items: center;
@@ -4151,12 +4180,14 @@
                 border: 1px solid rgba(99, 102, 241, 0.25);
                 white-space: nowrap;
             }
+
             .cf-stars {
                 color: #F59E0B;
                 font-size: 13px;
                 letter-spacing: 2px;
                 margin-bottom: 8px;
             }
+
             .cf-card-msg {
                 font-size: 13px;
                 line-height: 1.6;
@@ -4165,6 +4196,7 @@
                 flex-grow: 1;
                 word-break: break-word;
             }
+
             .cf-card-footer {
                 display: flex;
                 align-items: center;
@@ -4173,6 +4205,7 @@
                 border-top: 1px solid rgba(255, 255, 255, 0.05);
                 font-size: 11px;
             }
+
             .cf-verified-tag {
                 display: inline-flex;
                 align-items: center;
@@ -4180,6 +4213,7 @@
                 color: #10B981;
                 font-weight: 500;
             }
+
             .cf-card-time {
                 color: #6B7280;
                 font-family: ui-monospace, SFMono-Regular, monospace;
@@ -4193,6 +4227,7 @@
                 overflow: hidden;
                 box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
             }
+
             .cf-issues-head {
                 padding: 20px 24px;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -4203,6 +4238,7 @@
                 gap: 16px;
                 background: rgba(255, 255, 255, 0.01);
             }
+
             .cf-issues-title-wrap h3 {
                 font-size: 15px;
                 font-weight: 600;
@@ -4212,6 +4248,7 @@
                 align-items: center;
                 gap: 8px;
             }
+
             .cf-issues-title-wrap p {
                 font-size: 12px;
                 color: #9CA3AF;
@@ -4227,6 +4264,7 @@
                 border: 1px solid rgba(255, 255, 255, 0.08);
                 gap: 2px;
             }
+
             .cf-tab-pill {
                 background: transparent;
                 border: none;
@@ -4241,7 +4279,11 @@
                 align-items: center;
                 gap: 6px;
             }
-            .cf-tab-pill:hover { color: #FFFFFF; }
+
+            .cf-tab-pill:hover {
+                color: #FFFFFF;
+            }
+
             .cf-tab-pill.active {
                 background: #1B1A19;
                 color: #FFFFFF;
@@ -4250,8 +4292,17 @@
             }
 
             /* Table Styles */
-            .cf-table-wrap { overflow-x: auto; }
-            .cf-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12.5px; }
+            .cf-table-wrap {
+                overflow-x: auto;
+            }
+
+            .cf-table {
+                width: 100%;
+                border-collapse: collapse;
+                text-align: left;
+                font-size: 12.5px;
+            }
+
             .cf-table th {
                 padding: 12px 20px;
                 color: #6B7280;
@@ -4263,16 +4314,21 @@
                 letter-spacing: 0.06em;
                 white-space: nowrap;
             }
+
             .cf-table td {
                 padding: 14px 20px;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.04);
                 color: #9CA3AF;
                 transition: background 0.15s ease;
             }
+
             .cf-table tbody tr:hover td {
                 background: rgba(255, 255, 255, 0.02);
             }
-            .cf-table tr:last-child td { border-bottom: none; }
+
+            .cf-table tr:last-child td {
+                border-bottom: none;
+            }
 
             /* Status Badges */
             .cf-status-badge {
@@ -4287,21 +4343,25 @@
                 letter-spacing: 0.04em;
                 white-space: nowrap;
             }
+
             .cf-status-open {
                 color: #EAB308;
                 background: rgba(234, 179, 8, 0.1);
                 border: 1px solid rgba(234, 179, 8, 0.25);
             }
+
             .cf-status-in_progress {
                 color: #60A5FA;
                 background: rgba(59, 130, 246, 0.1);
                 border: 1px solid rgba(59, 130, 246, 0.25);
             }
+
             .cf-status-resolved {
                 color: #34D399;
                 background: rgba(52, 211, 153, 0.1);
                 border: 1px solid rgba(52, 211, 153, 0.25);
             }
+
             .cf-status-dot-pulse {
                 width: 6px;
                 height: 6px;
@@ -4309,13 +4369,31 @@
                 background: currentColor;
                 animation: cfPulse 1.8s infinite;
             }
+
             @keyframes cfPulse {
-                0%, 100% { opacity: 1; transform: scale(1); }
-                50% { opacity: 0.4; transform: scale(1.4); }
+
+                0%,
+                100% {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+
+                50% {
+                    opacity: 0.4;
+                    transform: scale(1.4);
+                }
             }
+
             @keyframes cfFadeIn {
-                from { opacity: 0; transform: translateY(6px); }
-                to { opacity: 1; transform: translateY(0); }
+                from {
+                    opacity: 0;
+                    transform: translateY(6px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
             }
         </style>
 
@@ -4324,18 +4402,28 @@
             <div class="cf-header-bar">
                 <div>
                     <h2 class="cf-title">Developer Testimonials &amp; Issues</h2>
-                    <p class="cf-sub">Direct production feedback, user impressions, and active public issue tracking for NextShare.</p>
+                    <p class="cf-sub">Direct production feedback, user impressions, and active public issue tracking for
+                        NextShare.</p>
                 </div>
-                
+
                 <div class="cf-header-actions">
                     <!-- Carousel Controls -->
-                    <button class="cf-nav-btn" onclick="scrollCarousel(-1)" aria-label="Previous reviews" title="Scroll left">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    <button class="cf-nav-btn" onclick="scrollCarousel(-1)" aria-label="Previous reviews"
+                        title="Scroll left">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
                     </button>
-                    <button class="cf-nav-btn" onclick="scrollCarousel(1)" aria-label="Next reviews" title="Scroll right">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    <button class="cf-nav-btn" onclick="scrollCarousel(1)" aria-label="Next reviews"
+                        title="Scroll right">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
                     </button>
-                    <button class="cf-nav-btn" id="cfToggleAutoScroll" onclick="toggleAutoScroll()" aria-label="Toggle auto-scroll animation" title="Pause / Play auto-scrolling">
+                    <button class="cf-nav-btn" id="cfToggleAutoScroll" onclick="toggleAutoScroll()"
+                        aria-label="Toggle auto-scroll animation" title="Pause / Play auto-scrolling">
                         <span id="cfPausePlayIcon" style="font-size:11px;">⏸</span>
                     </button>
                     <a href="/app" class="cf-app-btn">
@@ -4352,7 +4440,9 @@
                         <div>
                             <div class="cf-card-header">
                                 <div class="cf-card-user">
-                                    <div class="cf-card-avatar" style="background:linear-gradient(135deg,rgba(99,102,241,0.35) 0%,rgba(67,56,202,0.6) 100%);border-color:rgba(99,102,241,0.5);">AV</div>
+                                    <div class="cf-card-avatar"
+                                        style="background:linear-gradient(135deg,rgba(99,102,241,0.35) 0%,rgba(67,56,202,0.6) 100%);border-color:rgba(99,102,241,0.5);">
+                                        AV</div>
                                     <div>
                                         <div class="cf-card-name">Alex Vance</div>
                                         <div class="cf-card-role">Backend Lead @ ScaleStack</div>
@@ -4361,11 +4451,15 @@
                                 <span class="cf-card-tool-tag">🔗 URL Shortener</span>
                             </div>
                             <div class="cf-stars">★★★★★</div>
-                            <p class="cf-card-msg">Sub-100ms Redis redirects with zero tracking pixels or account gates. Replaced Bitly completely across our webhook endpoints. Fast, reliable, and clean.</p>
+                            <p class="cf-card-msg">Sub-100ms Redis redirects with zero tracking pixels or account gates.
+                                Replaced Bitly completely across our webhook endpoints. Fast, reliable, and clean.</p>
                         </div>
                         <div class="cf-card-footer">
                             <span class="cf-verified-tag">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981"
+                                    stroke-width="2.5">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
                                 Verified Developer
                             </span>
                             <span class="cf-card-time">2d ago</span>
@@ -4377,7 +4471,9 @@
                         <div>
                             <div class="cf-card-header">
                                 <div class="cf-card-user">
-                                    <div class="cf-card-avatar" style="background:linear-gradient(135deg,rgba(16,185,129,0.3) 0%,rgba(5,150,105,0.5) 100%);border-color:rgba(16,185,129,0.4);">PS</div>
+                                    <div class="cf-card-avatar"
+                                        style="background:linear-gradient(135deg,rgba(16,185,129,0.3) 0%,rgba(5,150,105,0.5) 100%);border-color:rgba(16,185,129,0.4);">
+                                        PS</div>
                                     <div>
                                         <div class="cf-card-name">Priya Sharma</div>
                                         <div class="cf-card-role">DevSecOps Engineer</div>
@@ -4386,11 +4482,16 @@
                                 <span class="cf-card-tool-tag">📋 Code Paste</span>
                             </div>
                             <div class="cf-stars">★★★★★</div>
-                            <p class="cf-card-msg">The burn-after-read code pastebin is brilliant for sharing staging environment variables and database connection strings without polluting team history.</p>
+                            <p class="cf-card-msg">The burn-after-read code pastebin is brilliant for sharing staging
+                                environment variables and database connection strings without polluting team history.
+                            </p>
                         </div>
                         <div class="cf-card-footer">
                             <span class="cf-verified-tag">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981"
+                                    stroke-width="2.5">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
                                 Verified Developer
                             </span>
                             <span class="cf-card-time">3d ago</span>
@@ -4402,7 +4503,9 @@
                         <div>
                             <div class="cf-card-header">
                                 <div class="cf-card-user">
-                                    <div class="cf-card-avatar" style="background:linear-gradient(135deg,rgba(245,158,11,0.3) 0%,rgba(217,119,6,0.5) 100%);border-color:rgba(245,158,11,0.4);">MC</div>
+                                    <div class="cf-card-avatar"
+                                        style="background:linear-gradient(135deg,rgba(245,158,11,0.3) 0%,rgba(217,119,6,0.5) 100%);border-color:rgba(245,158,11,0.4);">
+                                        MC</div>
                                     <div>
                                         <div class="cf-card-name">Marcus Chen</div>
                                         <div class="cf-card-role">Full-Stack Founder</div>
@@ -4411,11 +4514,15 @@
                                 <span class="cf-card-tool-tag">📁 File Share</span>
                             </div>
                             <div class="cf-stars">★★★★★</div>
-                            <p class="cf-card-msg">Password-protected client-side encrypted files with download limits and auto-expiration TTLs. Exactly what developer tooling should look like.</p>
+                            <p class="cf-card-msg">Password-protected client-side encrypted files with download limits
+                                and auto-expiration TTLs. Exactly what developer tooling should look like.</p>
                         </div>
                         <div class="cf-card-footer">
                             <span class="cf-verified-tag">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981"
+                                    stroke-width="2.5">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
                                 Verified Developer
                             </span>
                             <span class="cf-card-time">5d ago</span>
@@ -4427,7 +4534,9 @@
                         <div>
                             <div class="cf-card-header">
                                 <div class="cf-card-user">
-                                    <div class="cf-card-avatar" style="background:linear-gradient(135deg,rgba(236,72,153,0.3) 0%,rgba(190,24,93,0.5) 100%);border-color:rgba(236,72,153,0.4);">ER</div>
+                                    <div class="cf-card-avatar"
+                                        style="background:linear-gradient(135deg,rgba(236,72,153,0.3) 0%,rgba(190,24,93,0.5) 100%);border-color:rgba(236,72,153,0.4);">
+                                        ER</div>
                                     <div>
                                         <div class="cf-card-name">Elena Rostova</div>
                                         <div class="cf-card-role">Open Source Contributor</div>
@@ -4436,11 +4545,15 @@
                                 <span class="cf-card-tool-tag">✨ NextShare</span>
                             </div>
                             <div class="cf-stars">★★★★★</div>
-                            <p class="cf-card-msg">Zero third-party trackers, zero ads, zero accounts. Clean aesthetics with dark mode done right. Hands down the smoothest sharing stack.</p>
+                            <p class="cf-card-msg">Zero third-party trackers, zero ads, zero accounts. Clean aesthetics
+                                with dark mode done right. Hands down the smoothest sharing stack.</p>
                         </div>
                         <div class="cf-card-footer">
                             <span class="cf-verified-tag">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981"
+                                    stroke-width="2.5">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
                                 Verified Developer
                             </span>
                             <span class="cf-card-time">1w ago</span>
@@ -4452,7 +4565,9 @@
                         <div>
                             <div class="cf-card-header">
                                 <div class="cf-card-user">
-                                    <div class="cf-card-avatar" style="background:linear-gradient(135deg,rgba(59,130,246,0.3) 0%,rgba(29,78,216,0.5) 100%);border-color:rgba(59,130,246,0.4);">DK</div>
+                                    <div class="cf-card-avatar"
+                                        style="background:linear-gradient(135deg,rgba(59,130,246,0.3) 0%,rgba(29,78,216,0.5) 100%);border-color:rgba(59,130,246,0.4);">
+                                        DK</div>
                                     <div>
                                         <div class="cf-card-name">David Kim</div>
                                         <div class="cf-card-role">Lead DevOps @ Veloce</div>
@@ -4461,11 +4576,15 @@
                                 <span class="cf-card-tool-tag">🔗 URL Shortener</span>
                             </div>
                             <div class="cf-stars">★★★★★</div>
-                            <p class="cf-card-msg">Private custom aliases, instant QR previews, and rate-limited API keys make NextShare a permanent fixture in our developer toolkit.</p>
+                            <p class="cf-card-msg">Private custom aliases, instant QR previews, and rate-limited API
+                                keys make NextShare a permanent fixture in our developer toolkit.</p>
                         </div>
                         <div class="cf-card-footer">
                             <span class="cf-verified-tag">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981"
+                                    stroke-width="2.5">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
                                 Verified Developer
                             </span>
                             <span class="cf-card-time">1w ago</span>
@@ -4479,7 +4598,12 @@
                 <div class="cf-issues-head">
                     <div class="cf-issues-title-wrap">
                         <h3>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6366f1"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
                             Public Issue Tracker
                         </h3>
                         <p>Active bug reports, platform status, and community feature requests</p>
@@ -4518,7 +4642,10 @@
                                 <td>Meet Maru</td>
                                 <td>
                                     <span class="cf-status-badge cf-status-resolved">
-                                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg>
                                         Resolved
                                     </span>
                                 </td>
@@ -4531,7 +4658,10 @@
                                 <td>Core Team</td>
                                 <td>
                                     <span class="cf-status-badge cf-status-resolved">
-                                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg>
                                         Resolved
                                     </span>
                                 </td>
@@ -4573,13 +4703,13 @@
                 if (!cfTrack) return;
                 // Remove previous clones if any exist
                 var clones = cfTrack.querySelectorAll('[data-clone="true"]');
-                clones.forEach(function(el) { el.remove(); });
+                clones.forEach(function (el) { el.remove(); });
 
                 var originals = Array.from(cfTrack.children);
                 if (!originals.length) return;
 
                 // Clone each card to create seamless infinite loop
-                originals.forEach(function(card) {
+                originals.forEach(function (card) {
                     var clone = card.cloneNode(true);
                     clone.setAttribute('data-clone', 'true');
                     clone.setAttribute('aria-hidden', 'true');
@@ -4587,7 +4717,7 @@
                 });
 
                 // Compute exact half width for seamless modulo wrapping
-                requestAnimationFrame(function() {
+                requestAnimationFrame(function () {
                     cfLoopWidth = cfTrack.scrollWidth / 2;
                     cfCurrentScroll = cfTrack.scrollLeft;
                 });
@@ -4621,7 +4751,7 @@
                 cfTrack.scrollTo({ left: cfCurrentScroll, behavior: 'smooth' });
 
                 clearTimeout(cfResumeTimer);
-                cfResumeTimer = setTimeout(function() {
+                cfResumeTimer = setTimeout(function () {
                     cfIsPaused = false;
                     cfCurrentScroll = cfTrack.scrollLeft;
                 }, 3000);
@@ -4644,10 +4774,10 @@
             }
 
             function filterIssues(status, btn) {
-                document.querySelectorAll('.cf-tab-pill').forEach(function(b) { b.classList.remove('active'); });
+                document.querySelectorAll('.cf-tab-pill').forEach(function (b) { b.classList.remove('active'); });
                 if (btn) btn.classList.add('active');
                 var rows = document.querySelectorAll('#cfIssuesTableBody tr[data-status]');
-                rows.forEach(function(r) {
+                rows.forEach(function (r) {
                     var itemStatus = r.getAttribute('data-status');
                     if (status === 'all' || itemStatus === status) {
                         r.style.display = '';
@@ -4668,10 +4798,10 @@
                 requestAnimationFrame(cfAutoScrollTick);
 
                 // 3. Pause on hover
-                cfTrack.addEventListener('mouseenter', function() {
+                cfTrack.addEventListener('mouseenter', function () {
                     cfIsPaused = true;
                 });
-                cfTrack.addEventListener('mouseleave', function() {
+                cfTrack.addEventListener('mouseleave', function () {
                     if (!cfIsDragging) {
                         cfIsPaused = false;
                         cfCurrentScroll = cfTrack.scrollLeft;
@@ -4679,19 +4809,19 @@
                 });
 
                 // 4. Touch swipe support for mobile
-                cfTrack.addEventListener('touchstart', function() {
+                cfTrack.addEventListener('touchstart', function () {
                     cfIsPaused = true;
                 }, { passive: true });
-                cfTrack.addEventListener('touchend', function() {
+                cfTrack.addEventListener('touchend', function () {
                     cfCurrentScroll = cfTrack.scrollLeft;
                     clearTimeout(cfResumeTimer);
-                    cfResumeTimer = setTimeout(function() {
+                    cfResumeTimer = setTimeout(function () {
                         cfIsPaused = false;
                     }, 2000);
                 }, { passive: true });
 
                 // 5. Desktop drag-to-scroll interaction
-                cfTrack.addEventListener('mousedown', function(e) {
+                cfTrack.addEventListener('mousedown', function (e) {
                     cfIsDragging = true;
                     cfIsPaused = true;
                     cfTrack.style.cursor = 'grabbing';
@@ -4699,19 +4829,19 @@
                     cfStartScrollLeft = cfTrack.scrollLeft;
                 });
 
-                window.addEventListener('mouseup', function() {
+                window.addEventListener('mouseup', function () {
                     if (cfIsDragging) {
                         cfIsDragging = false;
                         cfTrack.style.cursor = 'grab';
                         cfCurrentScroll = cfTrack.scrollLeft;
                         clearTimeout(cfResumeTimer);
-                        cfResumeTimer = setTimeout(function() {
+                        cfResumeTimer = setTimeout(function () {
                             cfIsPaused = false;
                         }, 2000);
                     }
                 });
 
-                cfTrack.addEventListener('mousemove', function(e) {
+                cfTrack.addEventListener('mousemove', function (e) {
                     if (!cfIsDragging) return;
                     e.preventDefault();
                     var x = e.pageX - cfTrack.offsetLeft;
@@ -4721,7 +4851,7 @@
                 });
 
                 // 6. Keep cfCurrentScroll in sync with user scrolling
-                cfTrack.addEventListener('scroll', function() {
+                cfTrack.addEventListener('scroll', function () {
                     if (cfIsPaused) {
                         cfCurrentScroll = cfTrack.scrollLeft;
                     }
@@ -4769,32 +4899,32 @@
                         list.forEach(function (item) {
                             var rating = Number(item.rating) || 5;
                             var stars = '★'.repeat(Math.max(1, Math.min(5, rating)));
-                            var initials = (item.name || 'User').split(' ').map(function(n) { return n[0]; }).join('').toUpperCase().slice(0, 2) || 'AD';
+                            var initials = (item.name || 'User').split(' ').map(function (n) { return n[0]; }).join('').toUpperCase().slice(0, 2) || 'AD';
                             var toolTag = getToolBadge(item.page);
 
                             var card = document.createElement('div');
                             card.className = 'cf-card';
                             card.innerHTML = '<div>' +
                                 '<div class="cf-card-header">' +
-                                    '<div class="cf-card-user">' +
-                                        '<div class="cf-card-avatar">' + initials + '</div>' +
-                                        '<div>' +
-                                            '<div class="cf-card-name">' + escapeText(item.name || 'Anonymous Developer') + '</div>' +
-                                            '<div class="cf-card-role">Verified Developer</div>' +
-                                        '</div>' +
-                                    '</div>' +
-                                    '<span class="cf-card-tool-tag">' + toolTag + '</span>' +
+                                '<div class="cf-card-user">' +
+                                '<div class="cf-card-avatar">' + initials + '</div>' +
+                                '<div>' +
+                                '<div class="cf-card-name">' + escapeText(item.name || 'Anonymous Developer') + '</div>' +
+                                '<div class="cf-card-role">Verified Developer</div>' +
+                                '</div>' +
+                                '</div>' +
+                                '<span class="cf-card-tool-tag">' + toolTag + '</span>' +
                                 '</div>' +
                                 '<div class="cf-stars">' + stars + '</div>' +
                                 '<p class="cf-card-msg">' + escapeText(item.message) + '</p>' +
-                            '</div>' +
-                            '<div class="cf-card-footer">' +
+                                '</div>' +
+                                '<div class="cf-card-footer">' +
                                 '<span class="cf-verified-tag">' +
-                                    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
-                                    'Verified Submission' +
+                                '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+                                'Verified Submission' +
                                 '</span>' +
                                 '<span class="cf-card-time">' + timeAgo(item.createdAt) + '</span>' +
-                            '</div>';
+                                '</div>';
                             cfTrack.insertBefore(card, cfTrack.firstChild);
                         });
 
@@ -4815,7 +4945,7 @@
                         var newRowsHtml = issues.map(function (issue) {
                             var status = issue.status || 'open';
                             var badgeClass = 'cf-status-' + status;
-                            var badgeIcon = status === 'resolved' 
+                            var badgeIcon = status === 'resolved'
                                 ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>'
                                 : (status === 'in_progress' ? '<span class="cf-status-dot-pulse"></span>' : '●');
                             var label = status === 'in_progress' ? 'In Progress' : (status === 'resolved' ? 'Resolved' : 'Open');
@@ -4825,7 +4955,7 @@
                                 '<td>' + escapeText(issue.name || 'Anonymous') + '</td>' +
                                 '<td><span class="cf-status-badge ' + badgeClass + '">' + badgeIcon + ' ' + label + '</span></td>' +
                                 '<td style="font-family:ui-monospace,monospace;font-size:11px;">' + timeAgo(issue.createdAt) + '</td>' +
-                            '</tr>';
+                                '</tr>';
                         }).join('');
 
                         tbody.innerHTML = newRowsHtml + tbody.innerHTML;
