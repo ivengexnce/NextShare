@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety &amp; Privacy — NextShare</title>
+    <meta name="description"
+        content="How NextShare handles your data: no accounts, open source, expiring files, optional passwords and download limits, burn-after-read pastes, anonymous visit counts, and how to report abuse." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://nextsharebymeet.vercel.app/safety" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0C0B0A" />
+
+    <style>
+        :root {
+            --bg: #0C0B0A;
+            --surface: #141312;
+            --surface-2: #1A1918;
+            --bdr: rgba(255, 255, 255, 0.08);
+            --t1: #F9FAFB;
+            --t2: #9CA3AF;
+            --t3: #6B7280;
+            --accent: #6366F1;
+            --accent-hover: #4F46E5;
+            --green: #10B981;
+            --amber: #F59E0B;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--t1);
+            font-family: var(--font-sans);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(16px);
+            background: rgba(12, 11, 10, 0.85);
+            border-bottom: 1px solid var(--bdr);
+        }
+
+        .nav-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--t1);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .brand-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .nav-links a.plain {
+            color: var(--t2);
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .btn-app {
+            background: var(--accent);
+            color: #fff;
+            padding: 7px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background .15s;
+        }
+
+        .btn-app:hover {
+            background: var(--accent-hover);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        .badge {
+            display: inline-flex;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--green);
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            padding: 4px 10px;
+            border-radius: 100px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .meta-date {
+            color: var(--t3);
+            font-size: 0.88rem;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--bdr);
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--bdr);
+            border-left: 3px solid var(--accent);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 40px;
+        }
+
+        .card.warn {
+            border-left-color: var(--amber);
+            margin-bottom: 0;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2 .num {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.12);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        p {
+            color: var(--t2);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+
+        ul {
+            list-style: none;
+            margin-bottom: 16px;
+        }
+
+        li {
+            position: relative;
+            padding-left: 24px;
+            color: var(--t2);
+            font-size: 0.93rem;
+            margin-bottom: 10px;
+        }
+
+        li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        ul.limits li::before {
+            content: "!";
+            color: var(--amber);
+        }
+
+        strong {
+            color: var(--t1);
+        }
+
+        a {
+            color: var(--accent);
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.85em;
+            background: var(--surface-2);
+            padding: 1px 6px;
+            border-radius: 4px;
+            color: #E5E7EB;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0 20px;
+            font-size: 0.88rem;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--bdr);
+            color: var(--t2);
+            vertical-align: top;
+        }
+
+        th {
+            color: var(--t3);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        td:first-child {
+            color: var(--t1);
+            white-space: nowrap;
+        }
+
+        footer {
+            border-top: 1px solid var(--bdr);
+            padding: 32px 24px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--t3);
+        }
+
+        footer a {
+            color: var(--t2);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="nav-inner">
+            <a href="/" class="brand">
+                <div class="brand-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                        <path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5" stroke="#fff" stroke-width="2.8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                NextShare
+            </a>
+            <div class="nav-links">
+                <a class="/privacy.html" href="/Privacy">Privacy</a>
+                <a class="/terms.html" href="/Terms">Terms</a>
+                <a href="/app.html" class="btn-app">Open App →</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="badge">SAFETY &amp; PRIVACY</div>
+        <h1>Safety and privacy</h1>
+        <div class="meta-date">Last updated: December 13, 2026</div>
+
+        <div class="card">
+            <h3>The short version</h3>
+            <p>NextShare has no accounts, is open source, and lets you set an expiry, a password, a download limit, or
+                burn-after-read on what you share. It counts visits anonymously. It is <strong>not end-to-end
+                    encrypted</strong>, so do not share anything you could not afford to have seen by the person running
+                the server.</p>
+        </div>
+
+        <section>
+            <h2><span class="num">01</span> No accounts</h2>
+            <p>You never give us a name, email, or password. There is nothing to sign in to, so there is no profile to
+                leak. When you upload a file you get a private <strong>delete token</strong>. Keep it: it is the only
+                way you can remove that file before it expires.</p>
+        </section>
+
+        <section>
+            <h2><span class="num">02</span> Open source</h2>
+            <p>The code is MIT licensed and public at <a href="https://github.com/ivengexnce/NextShare" target="_blank"
+                    rel="noopener">github.com/ivengexnce/NextShare</a>. Everything on this page can be checked against
+                it, and you can run your own copy.</p>
+        </section>
+
+        <section>
+            <h2><span class="num">03</span> Things expire</h2>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>What</th>
+                        <th>Expiry</th>
+                    </tr>
+                    <tr>
+                        <td>Files</td>
+                        <td>1 to 30 days; 7 days if you don't choose. After expiry the link stops working immediately
+                            and the database record is removed automatically.</td>
+                    </tr>
+                    <tr>
+                        <td>Pastes</td>
+                        <td>10 minutes, 1 hour, 24 hours, 7 days or 30 days. The default is no expiry, so pick one if
+                            you want your paste to disappear.</td>
+                    </tr>
+                    <tr>
+                        <td>Short links</td>
+                        <td>Optional expiry. A link without one stays active until it is removed.</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2><span class="num">04</span> Passwords and download limits (files)</h2>
+            <ul>
+                <li><strong>Optional password.</strong> Stored only as a salted scrypt hash, never in plain text.
+                    Downloaders must supply it.</li>
+                <li><strong>Optional download limit</strong> from 1 to 1,000. After that the file is refused.</li>
+            </ul>
+            <ul class="limits">
+                <li>A password controls who can download. It does not encrypt the file.</li>
+                <li>Downloads that happen at the same moment can slightly overshoot a limit.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><span class="num">05</span> Burn-after-read pastes</h2>
+            <p>A burn-after-read paste is marked as read and deleted the first time it is opened. It is never cached.
+            </p>
+            <ul class="limits">
+                <li>Anything that opens the link counts as the first view. Chat apps and link-preview bots can use it up
+                    before your recipient does.</li>
+                <li>Anyone who sees the content once has seen it. Burn does not stop copying.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><span class="num">06</span> What we can and cannot see</h2>
+            <div class="card warn">
+                <h3>Not end-to-end encrypted</h3>
+                <p>Connections use HTTPS, but files and pastes are stored on the server unencrypted. The person running
+                    NextShare can technically read them, and the admin dashboard shows original URLs, file names, and
+                    paste titles. If something is secret, encrypt it yourself before uploading.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2><span class="num">07</span> How we count visits</h2>
+            <p>We count visits to show how much the service is used, and unique-visitor totals per link, paste, and
+                file. Exactly how:</p>
+            <ul>
+                <li>Your IP address is combined with a secret key, hashed, and added to a counter (a Redis HyperLogLog).
+                    <strong>The app does not store IP addresses.</strong> The counter can only answer "about how many",
+                    never "who".
+                </li>
+                <li>Counts are kept as long as the link, paste, file, or site exists.</li>
+                <li>No advertising, no third-party analytics, no tracking cookies.</li>
+            </ul>
+            <ul class="limits">
+                <li>Our hosts (Vercel and Render) see your IP while serving requests and may keep it in their own logs.
+                    How long is set by them, not by us.</li>
+                <li>Failed requests (errors) are written to the server log, and those log lines include the requester's
+                    IP. Retention depends on the hosting provider's log settings.</li>
+                <li>The rate limiter holds your IP in memory for up to 15 minutes to stop abuse.</li>
+                <li>The landing page loads fonts from Google Fonts, so Google receives your IP when it does.</li>
+                <li>Feedback you submit (rating, message, optional name) may be shown on the landing page once approved.
+                    We do not store your IP with it.</li>
+            </ul>
+            <p>More detail is in the <a href="/privacy">Privacy Policy</a>.</p>
+        </section>
+
+        <section>
+            <h2><span class="num">08</span> Report abuse</h2>
+            <p>Phishing, malware, copyright infringement, child exploitation material, or anything else listed in the <a
+                    href="/terms">Terms</a> send us the full NextShare link (for example <code>/s/abc12</code>,
+                <code>/f/abc12</code> or <code>/p/abc12</code>) and what is wrong with it.
+            </p>
+            <p><strong>Email:</strong> <a href="mailto:workwithmeetmaru@gmail.com">workwithmeetmaru@gmail.com</a><br>
+                Please use email for anything sensitive, because GitHub issues are public. For non-sensitive reports you
+                can open an issue at <a href="https://github.com/ivengexnce/NextShare/issues" target="_blank"
+                    rel="noopener">github.com/ivengexnce/NextShare/issues</a>.</p>
+            <p>We remove reported content that breaks the Terms. If you uploaded something and want it gone, use your
+                delete token, or email us the link.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div>
+            <a href="/index.html">Home</a>
+            <a href="/app.html">Web App</a>
+            <a href="/safety.html">Safety &amp; Privacy</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms</a>
+            <a href="https://github.com/ivengexnce/NextShare" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div style="margin-top:12px;">© 2026 NextShare · Built by Meet Maru · MIT License</div>
+    </footer>
+</body>
+
+</html>
