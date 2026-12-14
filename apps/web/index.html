@@ -1577,73 +1577,245 @@
             border-top: 1px solid var(--bdr);
             border-bottom: 1px solid var(--bdr);
             width: 100%;
+            overflow: hidden;
         }
 
         .process-inner {
-            padding: 80px 32px;
+            padding: 88px 32px;
             max-width: 1120px;
             margin: 0 auto;
         }
 
-        .process-steps {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0;
-            margin-top: 56px;
-            position: relative;
+        .process-head-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
         }
 
-        .process-steps::before {
-            content: '';
+        .process-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .process-progress-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .72rem;
+            color: var(--accent-l);
+            background: var(--accent-bg);
+            border: 1px solid var(--accent-bdr);
+            padding: 6px 12px;
+            border-radius: 999px;
+            letter-spacing: .04em;
+            white-space: nowrap;
+        }
+
+        .process-nav-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: var(--bg-2);
+            border: 1px solid var(--bdr-md);
+            color: var(--t1);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: background .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease);
+        }
+
+        .process-nav-btn:hover {
+            background: var(--bg-3);
+            border-color: var(--accent-bdr);
+            transform: translateY(-1px);
+        }
+
+        .process-nav-btn:active {
+            transform: translateY(1px);
+        }
+
+        .process-timeline-wrap {
+            position: relative;
+            margin-top: 52px;
+        }
+
+        .process-scroll-area {
+            position: relative;
+            overflow-x: auto;
+            overflow-y: visible;
+            padding: 10px 4px 12px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .process-scroll-area::-webkit-scrollbar {
+            display: none;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(230px, 1fr));
+            gap: 18px;
+            position: relative;
+            min-width: 960px;
+        }
+
+        /* Continuous horizontal timeline rail passing cleanly through node centers (top: 23px) */
+        .process-track {
             position: absolute;
-            top: 22px;
-            left: calc(12.5% + 22px);
-            right: calc(12.5% + 22px);
-            height: 1px;
-            background: linear-gradient(90deg, var(--accent-bdr), var(--bdr), var(--accent-bdr));
+            top: 23px;
+            left: calc(12.5% - 6px);
+            right: calc(12.5% - 6px);
+            height: 2px;
+            background: rgba(255, 255, 255, .08);
+            border-radius: 999px;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .process-track-fill {
+            height: 100%;
+            width: var(--timeline-progress, 0%);
+            background: linear-gradient(90deg, #6366F1 0%, #818CF8 75%, #A5B4FC 100%);
+            box-shadow: 0 0 14px rgba(99, 102, 241, .65);
+            border-radius: 999px;
+            transition: width .16s linear;
         }
 
         .process-step {
-            padding: 0 24px;
-            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             min-width: 0;
+            position: relative;
+            z-index: 1;
+            scroll-snap-align: start;
+            opacity: 0;
+            transform: translateY(22px) scale(.98);
+            transition: opacity .55s var(--ease), transform .55s var(--ease);
+            cursor: pointer;
         }
 
+        .process-step.in-view {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .process-step:nth-child(3) { transition-delay: .06s; }
+        .process-step:nth-child(4) { transition-delay: .14s; }
+        .process-step:nth-child(5) { transition-delay: .22s; }
+
         .process-step-num {
-            width: 44px;
-            height: 44px;
+            width: 46px;
+            height: 46px;
             border-radius: 50%;
             background: var(--bg-2);
             border: 1px solid var(--bdr-md);
             display: grid;
             place-items: center;
-            font-family: 'Sora', sans-serif;
-            font-size: .9rem;
-            font-weight: 700;
-            color: var(--accent-l);
-            margin: 0 auto 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--t2);
             position: relative;
-            z-index: 1;
-            transition: all .25s var(--ease);
+            z-index: 2;
+            transition: all .3s var(--ease);
         }
 
+        .process-step-stem {
+            width: 1px;
+            height: 20px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04));
+            transition: background .3s var(--ease);
+        }
+
+        .process-card {
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: var(--bg);
+            border: 1px solid var(--bdr);
+            border-radius: var(--r-lg);
+            padding: 20px 20px 18px;
+            text-align: left;
+            transition: border-color .28s var(--ease), transform .28s var(--ease), box-shadow .28s var(--ease), background .28s var(--ease);
+        }
+
+        .process-step.is-active .process-step-num,
         .process-step:hover .process-step-num {
-            background: var(--accent-bg);
-            border-color: var(--accent-bdr);
+            background: var(--accent);
+            border-color: var(--accent-l);
+            color: #FFFFFF;
+            box-shadow: 0 0 0 6px rgba(99, 102, 241, .16), 0 0 20px rgba(99, 102, 241, .35);
+            transform: scale(1.06);
+        }
+
+        .process-step.is-active .process-step-stem,
+        .process-step:hover .process-step-stem {
+            background: linear-gradient(180deg, rgba(99, 102, 241, .75), rgba(99, 102, 241, .18));
+        }
+
+        .process-step.is-active .process-card,
+        .process-step:hover .process-card {
+            background: #100F0E;
+            border-color: rgba(99, 102, 241, .42);
+            box-shadow: 0 14px 32px -12px rgba(0, 0, 0, .7), 0 0 0 1px rgba(99, 102, 241, .14);
+            transform: translateY(-3px);
+        }
+
+        .process-step-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .68rem;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            color: var(--t3);
+            margin-bottom: 10px;
+            transition: color .25s ease;
+        }
+
+        .process-step.is-active .process-step-kicker,
+        .process-step:hover .process-step-kicker {
+            color: var(--accent-l);
         }
 
         .process-step-name {
             font-family: 'Sora', sans-serif;
-            font-size: .9rem;
+            font-size: .96rem;
             font-weight: 700;
-            letter-spacing: -.01em;
+            letter-spacing: -.015em;
+            color: var(--t1);
             margin-bottom: 8px;
         }
 
         .process-step-desc {
-            font-size: .8rem;
+            font-size: .81rem;
             color: var(--t2);
             line-height: 1.65;
+            margin-bottom: 16px;
+        }
+
+        .process-step-meta {
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, .05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .69rem;
+            color: var(--t3);
+        }
+
+        .process-step.is-active .process-step-meta span:last-child {
+            color: var(--green);
         }
 
         .demo-section {
@@ -2515,23 +2687,23 @@
                 font-size: 4.5rem;
             }
 
-            /* Process */
+            /* Process — preserve true horizontal timeline via smooth horizontal scroll & edge fade */
             .process-inner {
                 padding: 64px 20px;
             }
 
+            .process-timeline-wrap {
+                margin-top: 36px;
+            }
+
+            .process-scroll-area {
+                mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 28px), transparent 100%);
+                -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 28px), transparent 100%);
+            }
+
             .process-steps {
-                grid-template-columns: 1fr 1fr;
-                gap: 40px 16px;
-                margin-top: 48px;
-            }
-
-            .process-steps::before {
-                display: none;
-            }
-
-            .process-step {
-                padding: 0 12px;
+                min-width: 920px;
+                gap: 14px;
             }
 
             /* Demo */
@@ -2691,25 +2863,14 @@
                 font-size: .95rem;
             }
 
-            /* Process — 1 col */
+            /* Process stays a horizontal scrollable timeline even on small phones */
             .process-steps {
-                grid-template-columns: 1fr;
-                gap: 32px;
-                text-align: left;
-                margin-top: 40px;
+                min-width: 860px;
+                gap: 12px;
             }
 
-            .process-step {
-                display: flex;
-                align-items: flex-start;
-                gap: 16px;
-                padding: 0;
-                text-align: left;
-            }
-
-            .process-step-num {
-                margin: 0;
-                flex-shrink: 0;
+            .process-card {
+                padding: 18px 16px;
             }
 
             /* Demo input row stacks */
@@ -2906,9 +3067,15 @@
                 animation: none;
             }
 
-            .reveal {
+            .reveal,
+            .process-step {
                 opacity: 1;
                 transform: none;
+                transition: none;
+            }
+
+            .process-track-fill {
+                width: 100%;
                 transition: none;
             }
 
@@ -3114,10 +3281,130 @@
             outline-offset: 3px;
             border-radius: var(--r-sm);
         }
+
+        /* ─── Micro-Interactions ─── */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #6366F1, #818CF8);
+            transform-origin: left center;
+            transform: scaleX(0);
+            z-index: 300;
+            pointer-events: none;
+            transition: transform 0.08s linear;
+        }
+
+        .btn-primary:active,
+        .btn-ghost:active,
+        .nav-cta:active,
+        .demo-action-btn:active,
+        .demo-copy:active,
+        .faq-tab-btn:active,
+        .quick-link-item:active {
+            transform: scale(0.97) !important;
+        }
+
+        .mockup-btn-fake,
+        .mockup-result-copy {
+            cursor: pointer;
+            transition: transform 0.14s var(--ease), background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .mockup-btn-fake:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        .mockup-btn-fake:active,
+        .mockup-result-copy:active {
+            transform: scale(0.95);
+        }
+
+        .mockup-result-copy:hover {
+            color: var(--t1);
+        }
+
+        .mockup-result-copy.copied {
+            color: var(--green);
+        }
+
+        @media (hover: hover) {
+            .feat-card::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 0.28s ease;
+                background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(99, 102, 241, 0.085), transparent 65%);
+            }
+
+            .feat-card:hover::after {
+                opacity: 1;
+            }
+        }
+
+        .feat-tag {
+            transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s var(--ease);
+        }
+
+        .feat-tag:hover {
+            border-color: var(--accent-bdr);
+            color: var(--t1);
+            transform: translateY(-1px);
+        }
+
+        @keyframes microShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-3px); }
+        }
+
+        .micro-shake {
+            animation: microShake 0.32s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+            border-color: rgba(248, 113, 113, 0.6) !important;
+        }
+
+        @keyframes resultPop {
+            from { opacity: 0; transform: translateY(6px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .demo-result.show {
+            animation: resultPop 0.24s var(--ease) both;
+        }
+
+        @keyframes numPulse {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.16); color: var(--accent-l); }
+            100% { transform: scale(1); }
+        }
+
+        .num-pulse {
+            animation: numPulse 0.32s var(--ease);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .scroll-progress,
+            .feat-card::after {
+                display: none;
+            }
+
+            .micro-shake,
+            .demo-result.show,
+            .num-pulse {
+                animation: none !important;
+            }
+        }
     </style>
 </head>
 
 <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <!-- ─── NAV ─── -->
     <nav id="nav">
@@ -3227,23 +3514,23 @@
                             <div class="mockup-label">URL Shortener</div>
                             <div class="mockup-field">
                                 <div class="mockup-input-fake">https://github.com/ivengexnce/nexus-toolkit/tree/…</div>
-                                <div class="mockup-btn-fake">Shorten</div>
+                                <button type="button" class="mockup-btn-fake" id="heroMockupShorten" aria-label="Generate preview short link">Shorten</button>
                             </div>
                             <div class="mockup-result">
-                                <div class="mockup-result-url">nextsharebymeet.vercel.app/s/k9mPx</div>
-                                <div class="mockup-result-copy">
+                                <div class="mockup-result-url" id="heroMockupUrl">nextsharebymeet.vercel.app/s/k9mPx</div>
+                                <button type="button" class="mockup-result-copy" id="heroMockupCopy" aria-label="Copy preview short link">
                                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                                         <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor"
                                             stroke-width="1.2" />
                                         <path d="M2 9V2h7" stroke="currentColor" stroke-width="1.2"
                                             stroke-linecap="round" />
-                                    </svg> Copy
-                                </div>
+                                    </svg> <span>Copy</span>
+                                </button>
                             </div>
                             <div class="mockup-stats">
                                 <div class="mockup-stat">
                                     <div class="mockup-stat-label">Clicks</div>
-                                    <div class="mockup-stat-val">142</div>
+                                    <div class="mockup-stat-val" id="heroMockupClicks">142</div>
                                 </div>
                                 <div class="mockup-stat">
                                     <div class="mockup-stat-label">Expires</div>
@@ -3484,49 +3771,111 @@
     <!-- ─── HOW IT WORKS ─── -->
     <div class="process-section" id="how-it-works">
         <div class="process-inner">
-            <div class="section-tag reveal">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                    <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2" />
-                    <path d="M6 3v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-                </svg> How it works
+            <div class="process-head-row">
+                <div>
+                    <div class="section-tag reveal">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                            <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2" />
+                            <path d="M6 3v3l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                        </svg> How it works
+                    </div>
+                    <h2 class="reveal d1" style="font-size:clamp(1.75rem,3vw,2.5rem);margin-bottom:12px;">From paste to
+                        link<br>in four steps.</h2>
+                    <p class="reveal d2"
+                        style="font-size:.95rem;color:var(--t2);line-height:1.75;max-width:500px;margin-top:8px;">Under
+                        the hood, every share is a full round-trip through Vite on the frontend, Express on the API,
+                        Redis for speed, and MongoDB for permanence.</p>
+                </div>
+
+                <div class="process-controls reveal d2">
+                    <span class="process-progress-pill" id="processStepBadge">STEP 01 / 04</span>
+                    <button type="button" class="process-nav-btn" id="processPrevBtn" aria-label="Previous step">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <button type="button" class="process-nav-btn" id="processNextBtn" aria-label="Next step">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
             </div>
-            <h2 class="reveal d1" style="font-size:clamp(1.75rem,3vw,2.5rem);margin-bottom:12px;">From paste to
-                link<br>in four steps.</h2>
-            <p class="reveal d2"
-                style="font-size:.95rem;color:var(--t2);line-height:1.75;max-width:480px;margin-top:8px;">Under the
-                hood, every share is a full round-trip through Vite on the frontend, Express on the API, Redis for
-                speed, and MongoDB for permanence.</p>
-            <div class="process-steps reveal d3">
-                <div class="process-step">
-                    <div class="process-step-num">1</div>
-                    <div>
-                        <h3 class="process-step-name">Paste or drop</h3>
-                        <p class="process-step-desc">Enter a URL, drop a file, or paste code into the React app. Zustand
-                            manages local state while you type.</p>
-                    </div>
-                </div>
-                <div class="process-step">
-                    <div class="process-step-num">2</div>
-                    <div>
-                        <h3 class="process-step-name">API creates it</h3>
-                        <p class="process-step-desc">Vite proxies the request to Express. The service validates it,
-                            generates a short code, and writes to MongoDB first.</p>
-                    </div>
-                </div>
-                <div class="process-step">
-                    <div class="process-step-num">3</div>
-                    <div>
-                        <h3 class="process-step-name">Redis caches it</h3>
-                        <p class="process-step-desc">The result is written to Redis with a TTL. Every subsequent
-                            redirect or fetch hits the cache, not Mongo.</p>
-                    </div>
-                </div>
-                <div class="process-step">
-                    <div class="process-step-num">4</div>
-                    <div>
-                        <h3 class="process-step-name">Share the link</h3>
-                        <p class="process-step-desc">You get a short URL back. Analytics, visitor deduplication via
-                            Redis Sets, and expiry all run automatically.</p>
+
+            <div class="process-timeline-wrap">
+                <div class="process-scroll-area" id="processScrollArea">
+                    <div class="process-steps" id="processSteps">
+                        <div class="process-track" aria-hidden="true">
+                            <div class="process-track-fill" id="processTrackFill"></div>
+                        </div>
+
+                        <div class="process-step is-active" data-step="0">
+                            <div class="process-step-num">01</div>
+                            <div class="process-step-stem" aria-hidden="true"></div>
+                            <div class="process-card">
+                                <div>
+                                    <div class="process-step-kicker">Client · UI</div>
+                                    <h3 class="process-step-name">Paste or drop</h3>
+                                    <p class="process-step-desc">Enter a URL, drop a file, or paste code into the React
+                                        app. Zustand manages local state while you type.</p>
+                                </div>
+                                <div class="process-step-meta">
+                                    <span>React + Zustand</span>
+                                    <span>IndexedDB ready</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="process-step" data-step="1">
+                            <div class="process-step-num">02</div>
+                            <div class="process-step-stem" aria-hidden="true"></div>
+                            <div class="process-card">
+                                <div>
+                                    <div class="process-step-kicker">API · Validation</div>
+                                    <h3 class="process-step-name">API creates it</h3>
+                                    <p class="process-step-desc">Requests route to Express. The service validates inputs,
+                                        inspects uploads, generates a short code, and writes to MongoDB.</p>
+                                </div>
+                                <div class="process-step-meta">
+                                    <span>Express + Joi</span>
+                                    <span>MongoDB write</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="process-step" data-step="2">
+                            <div class="process-step-num">03</div>
+                            <div class="process-step-stem" aria-hidden="true"></div>
+                            <div class="process-card">
+                                <div>
+                                    <div class="process-step-kicker">Memory · TTL</div>
+                                    <h3 class="process-step-name">Redis caches it</h3>
+                                    <p class="process-step-desc">The result is cached in Redis with a configurable TTL.
+                                        Every subsequent redirect or paste read hits memory, not Mongo.</p>
+                                </div>
+                                <div class="process-step-meta">
+                                    <span>Redis Cache</span>
+                                    <span>&lt;100ms hits</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="process-step" data-step="3">
+                            <div class="process-step-num">04</div>
+                            <div class="process-step-stem" aria-hidden="true"></div>
+                            <div class="process-card">
+                                <div>
+                                    <div class="process-step-kicker">Edge · Share</div>
+                                    <h3 class="process-step-name">Share the link</h3>
+                                    <p class="process-step-desc">You get a short URL back immediately. Expiry timers,
+                                        download caps, and anonymized 90-day visit counts run automatically.</p>
+                                </div>
+                                <div class="process-step-meta">
+                                    <span>HMAC-SHA256 sets</span>
+                                    <span>90d TTL active</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -3604,7 +3953,7 @@
                             </div>
                             <div class="demo-result" id="fileResult" style="margin-top:14px;">
                                 <span class="demo-result-url" id="fileUrl"></span>
-                                <button class="demo-copy" onclick="copyFile()">Copy</button>
+                                <button class="demo-copy" onclick="copyFile(this)">Copy</button>
                             </div>
                         </div>
                     </div>
@@ -3643,7 +3992,7 @@
                             </div>
                             <div class="demo-result" id="pasteResult" style="margin-top:14px;">
                                 <span class="demo-result-url" id="pasteUrl"></span>
-                                <button class="demo-copy" onclick="copyPaste()">Copy</button>
+                                <button class="demo-copy" onclick="copyPaste(this)">Copy</button>
                             </div>
                         </div>
                     </div>
@@ -4993,6 +5342,74 @@
         </script>
     </section>
 
+    <!-- ─── OPEN-SOURCE & SAFETY SUMMARY ─── -->
+    <section aria-label="Tool overview and safety details" style="padding:0 24px 72px;background:#0C0B0A;">
+        <style>
+            .ns-guide-card {
+                max-width: 1160px;
+                margin: 0 auto;
+                padding: 24px 28px;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 16px;
+                background: #141312;
+            }
+            .ns-guide-card h2 {
+                font-family: 'Sora', sans-serif;
+                font-size: 1.05rem;
+                font-weight: 600;
+                color: #F0EDE8;
+                margin: 0 0 8px 0;
+            }
+            .ns-guide-card p {
+                font-size: 0.9rem;
+                color: #9B9690;
+                line-height: 1.65;
+                margin: 0 0 14px 0;
+                max-width: 820px;
+            }
+            .ns-guide-links {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .ns-guide-pill {
+                font-size: 0.8rem;
+                font-weight: 500;
+                color: #9B9690;
+                padding: 5px 12px;
+                border-radius: 999px;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                background: #1B1A19;
+                text-decoration: none;
+                transition: border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+            }
+            .ns-guide-pill:hover {
+                border-color: rgba(99, 102, 241, 0.45);
+                color: #F0EDE8;
+                transform: translateY(-1px);
+            }
+            .ns-guide-pill:active {
+                transform: scale(0.97);
+            }
+        </style>
+        <div class="ns-guide-card">
+            <h2>Open-source sharing without sign-up walls</h2>
+            <p>
+                Every link, file, and paste created on NextShare works without an account or ads. Files support 1 to 30 day
+                expiration, optional passwords, and download limits; code pastes support burn-after-read destruction.
+                Need details on IP hashing, retention limits, or takedowns? Read our
+                <a href="/safety" style="color:#818CF8;text-decoration:underline;">Safety &amp; Privacy</a> page.
+            </p>
+            <div class="ns-guide-links">
+                <a href="/url-shortener" class="ns-guide-pill">URL Shortener</a>
+                <a href="/file-share" class="ns-guide-pill">File Sharing (50 MB)</a>
+                <a href="/code-paste" class="ns-guide-pill">Code Paste (23+ langs)</a>
+                <a href="/safety" class="ns-guide-pill">Safety &amp; Privacy</a>
+                <a href="mailto:workwithmeetmaru@gmail.com?subject=NextShare%20Abuse%20Report" class="ns-guide-pill">Report Abuse</a>
+            </div>
+        </div>
+    </section>
+
     <!-- ─── FOOTER ─── -->
     <div style="border-top:1px solid var(--bdr)">
         <footer>
@@ -5024,10 +5441,17 @@
     </div>
 
     <script>
-        /* ── Nav stuck ── */
+        /* ── Nav stuck & scroll progress ── */
         const nav = document.getElementById('nav');
+        const scrollProgress = document.getElementById('scrollProgress');
         window.addEventListener('scroll', () => {
-            nav.classList.toggle('stuck', window.scrollY > 24);
+            const y = window.scrollY;
+            nav.classList.toggle('stuck', y > 24);
+            if (scrollProgress) {
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+                scrollProgress.style.transform = `scaleX(${ratio})`;
+            }
         }, {
             passive: true
         });
@@ -5085,6 +5509,115 @@
                 setTimeout(() => el.classList.add('in'), i * 80);
             });
         }, 80);
+        /* ── Horizontal Timeline Scroll & Interactive Effects ── */
+        (function () {
+            const section = document.getElementById('how-it-works');
+            const scrollArea = document.getElementById('processScrollArea');
+            const stepsContainer = document.getElementById('processSteps');
+            const badge = document.getElementById('processStepBadge');
+            const prevBtn = document.getElementById('processPrevBtn');
+            const nextBtn = document.getElementById('processNextBtn');
+            if (!section || !stepsContainer) return;
+
+            const steps = Array.from(stepsContainer.querySelectorAll('.process-step'));
+            let manualLockUntil = 0;
+            let currentActiveIdx = 0;
+            let scrollRaf = null;
+
+            function setTimelineState(progressPct, activeIndex) {
+                const clampedPct = Math.max(0, Math.min(100, progressPct));
+                stepsContainer.style.setProperty('--timeline-progress', clampedPct.toFixed(1) + '%');
+                currentActiveIdx = Math.max(0, Math.min(steps.length - 1, activeIndex));
+
+                steps.forEach((stepEl, idx) => {
+                    stepEl.classList.toggle('is-active', idx <= currentActiveIdx);
+                });
+
+                if (badge) {
+                    badge.textContent = 'STEP 0' + (currentActiveIdx + 1) + ' / 0' + steps.length;
+                }
+            }
+
+            function selectStep(idx, scrollCard) {
+                const clamped = Math.max(0, Math.min(steps.length - 1, idx));
+                const pct = (clamped / (steps.length - 1)) * 100;
+                manualLockUntil = Date.now() + 1800;
+                setTimelineState(pct, clamped);
+
+                if (scrollCard && scrollArea && scrollArea.scrollWidth > scrollArea.clientWidth) {
+                    const target = steps[clamped];
+                    const left = Math.max(0, target.offsetLeft - 16);
+                    scrollArea.scrollTo({ left: left, behavior: 'smooth' });
+                }
+            }
+
+            // Reveal cards smoothly on scroll into view
+            const timelineIo = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        steps.forEach((s) => s.classList.add('in-view'));
+                        timelineIo.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            timelineIo.observe(stepsContainer);
+
+            // Sync timeline fill with vertical scroll position through #how-it-works
+            function syncVerticalScroll() {
+                scrollRaf = null;
+                if (Date.now() < manualLockUntil) return;
+
+                const rect = section.getBoundingClientRect();
+                const vh = window.innerHeight || 800;
+                // Starts filling as section top passes 82% of viewport, completes by 25%
+                const start = vh * 0.84;
+                const end = vh * 0.22;
+                const raw = (start - rect.top) / (start - end);
+                const progress = Math.max(0, Math.min(1, raw));
+                const pct = progress * 100;
+                const activeIdx = Math.min(steps.length - 1, Math.floor(progress * steps.length * 0.99));
+
+                setTimelineState(pct, activeIdx);
+            }
+
+            window.addEventListener('scroll', function () {
+                if (!scrollRaf) {
+                    scrollRaf = requestAnimationFrame(syncVerticalScroll);
+                }
+            }, { passive: true });
+
+            // Sync horizontal scroll on narrow mobile/tablet screens
+            if (scrollArea) {
+                scrollArea.addEventListener('scroll', function () {
+                    const maxScroll = scrollArea.scrollWidth - scrollArea.clientWidth;
+                    if (maxScroll <= 4) return;
+                    const ratio = scrollArea.scrollLeft / maxScroll;
+                    const activeIdx = Math.min(steps.length - 1, Math.round(ratio * (steps.length - 1)));
+                    manualLockUntil = Date.now() + 1200;
+                    setTimelineState(ratio * 100, activeIdx);
+                }, { passive: true });
+            }
+
+            steps.forEach((stepEl, idx) => {
+                stepEl.addEventListener('click', () => selectStep(idx, true));
+                stepEl.addEventListener('mouseenter', () => {
+                    if (window.matchMedia('(hover: hover)').matches) {
+                        selectStep(idx, false);
+                    }
+                });
+            });
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => selectStep(currentActiveIdx - 1, true));
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => selectStep(currentActiveIdx + 1, true));
+            }
+
+            // Initialize state once
+            syncVerticalScroll();
+        })();
+
         /* ── Tab switch ── */
         function switchTab(id, btn) {
             document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
@@ -5095,19 +5628,24 @@
         /* ── URL Shortener (UI demo) ── */
         const slugs = ['k9mPx', 'f7nRq', 't3wLy', 'qA5vB', 'h2cZm', 'p8xJd', 'mN4rK', 's6bWe'];
         function runShorten() {
-            const val = document.getElementById('urlInput').value.trim();
+            const inp = document.getElementById('urlInput');
+            const val = inp.value.trim();
             const err = document.getElementById('urlError');
             const res = document.getElementById('urlResult');
             err.style.display = 'none';
             res.classList.remove('show');
+            inp.classList.remove('micro-shake');
+            let valid = true;
             try {
                 new URL(val);
             } catch {
-                err.style.display = 'block';
-                return;
+                valid = false;
             }
-            if (!val.startsWith('http')) {
+            if (!valid || !val.startsWith('http')) {
                 err.style.display = 'block';
+                void inp.offsetWidth;
+                inp.classList.add('micro-shake');
+                setTimeout(() => inp.classList.remove('micro-shake'), 360);
                 return;
             }
             const slug = slugs[Math.floor(Math.random() * slugs.length)];
@@ -5120,16 +5658,19 @@
         document.getElementById('urlInput').addEventListener('keydown', e => {
             if (e.key === 'Enter') runShorten();
         });
-        function copyUrl() {
-            const url = 'https://' + document.getElementById('resultUrl').textContent;
-            navigator.clipboard.writeText(url).catch(() => { });
-            const btn = document.getElementById('copyBtn');
+        function flashCopyBtn(btn) {
+            if (!btn) return;
             btn.textContent = 'Copied ✓';
             btn.classList.add('done');
             setTimeout(() => {
                 btn.textContent = 'Copy';
                 btn.classList.remove('done');
             }, 2000);
+        }
+        function copyUrl() {
+            const url = 'https://' + document.getElementById('resultUrl').textContent;
+            navigator.clipboard.writeText(url).catch(() => { });
+            flashCopyBtn(document.getElementById('copyBtn'));
         }
         /* ── File (UI demo) ── */
         function handleDrop(e) {
@@ -5146,22 +5687,82 @@
             document.getElementById('fileUrl').textContent = 'nextsharebymeet.vercel.app/f/' + slug;
             document.getElementById('fileResult').classList.add('show');
         }
-        function copyFile() {
+        function copyFile(btn) {
             navigator.clipboard.writeText('https://' + document.getElementById('fileUrl').textContent).catch(() => { });
+            flashCopyBtn(btn);
         }
         /* ── Code paste (UI demo) ── */
         function runPaste() {
-            if (!document.getElementById('codeInput').value.trim()) return;
+            const codeInp = document.getElementById('codeInput');
+            if (!codeInp.value.trim()) {
+                codeInp.classList.remove('micro-shake');
+                void codeInp.offsetWidth;
+                codeInp.classList.add('micro-shake');
+                setTimeout(() => codeInp.classList.remove('micro-shake'), 360);
+                return;
+            }
             const slug = slugs[Math.floor(Math.random() * slugs.length)];
             const burn = document.getElementById('burnCheck').checked;
             document.getElementById('pasteUrl').textContent =
                 'nextsharebymeet.vercel.app/p/' + slug + (burn ? ' ⚡ burn' : '');
             document.getElementById('pasteResult').classList.add('show');
         }
-        function copyPaste() {
+        function copyPaste(btn) {
             const raw = document.getElementById('pasteUrl').textContent.replace(' ⚡ burn', '');
             navigator.clipboard.writeText('https://' + raw).catch(() => { });
+            flashCopyBtn(btn);
         }
+
+        /* ── Hero mockup & desktop card spotlight micro-interactions ── */
+        (function () {
+            const shortenBtn = document.getElementById('heroMockupShorten');
+            const copyBtn = document.getElementById('heroMockupCopy');
+            const urlEl = document.getElementById('heroMockupUrl');
+            const clicksEl = document.getElementById('heroMockupClicks');
+            const sampleSlugs = ['k9mPx', 'v3xQw', 'm7nRt', 'a2pZc', 'q8wLy'];
+            let slugIdx = 0;
+
+            function bumpClicks() {
+                if (!clicksEl) return;
+                const next = (parseInt(clicksEl.textContent, 10) || 142) + 1;
+                clicksEl.textContent = String(next);
+                clicksEl.classList.remove('num-pulse');
+                void clicksEl.offsetWidth;
+                clicksEl.classList.add('num-pulse');
+            }
+
+            if (shortenBtn && urlEl) {
+                shortenBtn.addEventListener('click', function () {
+                    slugIdx = (slugIdx + 1) % sampleSlugs.length;
+                    urlEl.textContent = 'nextsharebymeet.vercel.app/s/' + sampleSlugs[slugIdx];
+                    bumpClicks();
+                });
+            }
+
+            if (copyBtn && urlEl) {
+                copyBtn.addEventListener('click', function () {
+                    navigator.clipboard.writeText('https://' + urlEl.textContent).catch(() => {});
+                    const label = copyBtn.querySelector('span');
+                    if (label) label.textContent = 'Copied ✓';
+                    copyBtn.classList.add('copied');
+                    bumpClicks();
+                    setTimeout(() => {
+                        if (label) label.textContent = 'Copy';
+                        copyBtn.classList.remove('copied');
+                    }, 1800);
+                });
+            }
+
+            if (window.matchMedia('(hover: hover)').matches) {
+                document.querySelectorAll('.feat-card').forEach(function (card) {
+                    card.addEventListener('mousemove', function (e) {
+                        const rect = card.getBoundingClientRect();
+                        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+                        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+                    });
+                });
+            }
+        })();
         // Fix: Ensure App links work seamlessly in file:// protocol, local file previews, direct static servers, and dev
         (function () {
             function updateAppLinks() {

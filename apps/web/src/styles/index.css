@@ -98,51 +98,6 @@ body::before {
     line-height: 1.55;
 }
 
-.app-seo-guide {
-    margin-top: 32px;
-    padding: 20px 22px;
-    border: 1px solid var(--bdr);
-    border-radius: var(--r-lg);
-    background: var(--bg-1);
-}
-
-.app-seo-guide h2 {
-    font-family: var(--font-heading);
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--t1);
-    margin-bottom: 8px;
-}
-
-.app-seo-guide p {
-    font-size: 0.86rem;
-    color: var(--t2);
-    line-height: 1.6;
-    margin-bottom: 12px;
-}
-
-.app-seo-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.app-seo-pill {
-    font-size: 0.78rem;
-    font-weight: 500;
-    color: var(--t2);
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--bdr-md);
-    background: var(--bg-2);
-    transition: border-color 0.15s ease, color 0.15s ease;
-}
-
-.app-seo-pill:hover {
-    border-color: var(--accent-bdr);
-    color: var(--t1);
-}
-
 #root {
     position: relative;
 }

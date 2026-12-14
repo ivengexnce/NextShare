@@ -7,9 +7,9 @@ import PasteViewer from './features/text/PasteViewer';
 import AdminDashboard from './features/admin/AdminDashboard';
 
 const TABS = [
-  { id: 'url',   label: 'URL Shortener', path: '/url-shortener' },
-  { id: 'files', label: 'File Sharing',  path: '/file-share' },
-  { id: 'text',  label: 'Code Paste',    path: '/code-paste' },
+  { id: 'url', label: 'URL Shortener', path: '/url-shortener' },
+  { id: 'files', label: 'File Sharing', path: '/file-share' },
+  { id: 'text', label: 'Code Paste', path: '/code-paste' },
 ];
 
 const ROUTE_SEO = {
@@ -74,7 +74,7 @@ export default function App() {
           <a href="/" className="logo" style={{ textDecoration: 'none' }}>
             <div className="logo-mark">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                <path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M5 12h14M12.5 5.5L19 12l-6.5 6.5" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
             <span className="logo-text">Next<span>Share</span></span>
@@ -111,28 +111,6 @@ export default function App() {
         </div>
 
         <ActiveComponent />
-
-        <section className="app-seo-guide" aria-label="Tool overview and safety details">
-          <h2>Open-source sharing without sign-up walls</h2>
-          <p>
-            Every link, file, and paste created on NextShare works without an account or ads. Files support 1 to 30 day
-            expiration, optional passwords, and download limits; code pastes support burn-after-read destruction.
-            Need details on IP hashing, retention limits, or takedowns? Read our{' '}
-            <a href="/safety" style={{ color: 'var(--accent-l)', textDecoration: 'underline' }}>Safety &amp; Privacy</a> page.
-          </p>
-          <div className="app-seo-links">
-            <a href="/url-shortener" className="app-seo-pill">URL Shortener</a>
-            <a href="/file-share" className="app-seo-pill">File Sharing (50 MB)</a>
-            <a href="/code-paste" className="app-seo-pill">Code Paste (23+ langs)</a>
-            <a href="/safety" className="app-seo-pill">Safety &amp; Privacy</a>
-            <a
-              href="mailto:workwithmeetmaru@gmail.com?subject=NextShare%20Abuse%20Report"
-              className="app-seo-pill"
-            >
-              Report Abuse
-            </a>
-          </div>
-        </section>
       </main>
 
       {/* ── Footer ──────────────────────────────────────────────────────── */}
