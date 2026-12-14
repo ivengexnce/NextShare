@@ -64,6 +64,7 @@ const config = {
         corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173,https://nextsharebymeet.vercel.app',
         adminSecret: process.env.ADMIN_SECRET || 'dev-admin-secret',
         jwtSecret: process.env.JWT_SECRET || 'dev-secret-change-in-production',
+        ipHashSecret: process.env.IP_HASH_SECRET || process.env.ADMIN_SECRET || process.env.JWT_SECRET || 'nextshare-dev-ip-salt',
     },
 
     rateLimit: {
@@ -76,6 +77,7 @@ const config = {
         urlRedirectTtl: 60 * 60, // 1 hour  — hot redirect path
         urlStatsTtl: 5 * 60, // 5 min   — analytics cache
         pasteTtl: 10 * 60, // 10 min  — text paste cache
+        visitorRetentionTtl: 90 * 24 * 60 * 60, // 90 days — anonymized visitor set retention
     },
 };
 

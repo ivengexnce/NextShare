@@ -70,6 +70,15 @@ function hashFile(buffer) {
   return crypto.createHash('sha256').update(buffer).digest('hex');
 }
 
+/**
+ * Keyed HMAC-SHA256 hash for IP addresses so raw IPs are never persisted.
+ */
+function hashIp(ip, secret) {
+  const raw = typeof ip === 'string' && ip.trim() ? ip.trim() : 'unknown';
+  const key = secret || process.env.IP_HASH_SECRET || process.env.ADMIN_SECRET || process.env.JWT_SECRET || 'nextshare-dev-ip-salt';
+  return crypto.createHmac('sha256', key).update(raw).digest('hex').slice(0, 32);
+}
+
 module.exports = {
   generateShortCode,
   generateToken,
@@ -79,4 +88,5 @@ module.exports = {
   hashPassword,
   verifyPassword,
   hashFile,
+  hashIp,
 };

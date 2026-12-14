@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free URL Shortener — Custom Links, Expiry &amp; Fast Redirects (No Account) | NextShare</title>
+    <meta name="description"
+        content="Shorten long URLs for free without an account. Custom aliases (3-20 chars), optional link expiration, fast Redis redirects, and anonymized click stats. No ads." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://nextsharebymeet.vercel.app/url-shortener" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nextsharebymeet.vercel.app/url-shortener" />
+    <meta property="og:site_name" content="NextShare" />
+    <meta property="og:title" content="Free URL Shortener — Custom Links &amp; Expiry (No Account) | NextShare" />
+    <meta property="og:description"
+        content="Free open-source URL shortener with custom aliases, configurable expiry, and fast Redis redirects. No sign-up, no ads." />
+    <meta property="og:image" content="https://nextsharebymeet.vercel.app/og-image.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free URL Shortener — Custom Links &amp; Expiry (No Account) | NextShare" />
+    <meta name="twitter:description"
+        content="Create clean short URLs in seconds with custom codes and optional expiry. No account needed." />
+    <meta name="twitter:image" content="https://nextsharebymeet.vercel.app/og-image.jpg" />
+
+    <meta name="theme-color" content="#0C0B0A" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+            rel="stylesheet" />
+    </noscript>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "NextShare URL Shortener",
+      "url": "https://nextsharebymeet.vercel.app/url-shortener",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Free URL shortener without an account. Create custom short links with configurable expiry and Redis-backed redirects."
+    }
+    </script>
+</head>
+
+<body style="background:#0C0B0A;color:#F0EDE8;">
+    <div id="root">
+        <main style="max-width:760px;margin:0 auto;padding:48px 24px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;">
+            <h1>Free URL shortener with custom links, no account</h1>
+            <p style="color:#9B9690;margin-top:10px;line-height:1.6;">
+                Turn long URLs into clean short links (`/s/code`) with optional custom aliases (3–20 characters),
+                expiration timers, and direct Redis redirects — no ads and no sign-up walls.
+            </p>
+            <h2 style="margin-top:24px;font-size:1.1rem;">Features included</h2>
+            <ul style="color:#9B9690;margin-top:8px;line-height:1.8;padding-left:20px;">
+                <li>Custom short codes or automatic 5-character NanoID links</li>
+                <li>Optional link expiration from 1 to 365 days</li>
+                <li>Direct HTTP redirects without interstitial ad pages</li>
+                <li>Anonymized click &amp; unique visit counts (90-day HMAC-SHA256 IP hash TTL)</li>
+            </ul>
+            <nav style="margin-top:20px;display:flex;gap:14px;flex-wrap:wrap;">
+                <a href="/file-share" style="color:#818CF8;">File Sharing</a>
+                <a href="/code-paste" style="color:#818CF8;">Code Paste</a>
+                <a href="/safety" style="color:#818CF8;">Safety &amp; Privacy</a>
+            </nav>
+        </main>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

@@ -28,7 +28,6 @@ class FeedbackController {
       approved: false,
       rating: cleanType === 'testimonial' ? cleanRating : undefined,
       page: (page || '').trim().slice(0, 200) || '/',
-      ip: req.ip,
     });
 
     logger.info('[feedback] Submission received', { id: feedback._id, type: cleanType });

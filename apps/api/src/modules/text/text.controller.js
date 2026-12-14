@@ -1,6 +1,7 @@
 const TextService = require('./text.service');
 const ResponseFactory = require('../../shared/utils/response.factory');
-const { client: redisClient } = require('../../config/redis');
+const { hashIp } = require('../../shared/utils/hash');
+const { recordUniqueVisitor } = require('../../shared/utils/visitors');
 const config = require('../../config');
 
 function getFrontendUrl(req) {
@@ -25,7 +26,7 @@ function getFrontendUrl(req) {
 
 const TextController = {
     async create(req, res) {
-        const createdBy = req.ip || 'anonymous';
+        const createdBy = req.ip ? hashIp(req.ip, config.app.ipHashSecret) : 'anonymous';
         const frontendUrl = getFrontendUrl(req);
         const result = await TextService.create(req.body, createdBy, frontendUrl);
         return ResponseFactory.success(res, result, 'Paste created', 201);
@@ -34,8 +35,7 @@ const TextController = {
     get: async(req, res) => {
         const { code } = req.params;
         const result = await TextService.get(code);
-        const ip = req.ip || 'unknown';
-        redisClient.sAdd(`visitors:paste:${code}`, ip).catch(() => {});
+        recordUniqueVisitor(`visitors:paste:${code}`, req.ip || 'unknown');
         return ResponseFactory.success(res, result, 'Paste retrieved');
     },
 

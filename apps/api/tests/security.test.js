@@ -94,4 +94,47 @@ describe('Security Controls & Hardening Verification', () => {
       expect(res.status).toBe(201);
     });
   });
+
+  describe('Bot Guard, IP Hashing & 90-Day Visitor Retention', () => {
+    it('should block known vulnerability scanner user agents (403)', async () => {
+      const res = await request(app)
+        .get('/health')
+        .set('User-Agent', 'sqlmap/1.7');
+      expect(res.status).toBe(403);
+      expect(res.body.success).toBe(false);
+    });
+
+    it('should hash visitor IPs with HMAC-SHA256 and apply 90-day Redis TTL', async () => {
+      const { client } = require('../src/config/redis');
+      const { hashIp } = require('../src/shared/utils/hash');
+      client.sAdd.mockClear();
+      client.expire.mockClear();
+
+      const res = await request(app)
+        .get('/health')
+        .set('User-Agent', 'Mozilla/5.0');
+      expect(res.status).toBe(200);
+
+      expect(client.sAdd).toHaveBeenCalled();
+      const [key, storedValue] = client.sAdd.mock.calls[0];
+      expect(key).toBe('visitors:global');
+      expect(storedValue).toHaveLength(32);
+      expect(storedValue).not.toContain('127.0.0.1');
+      expect(storedValue).not.toContain('::1');
+      expect(typeof hashIp('127.0.0.1')).toBe('string');
+
+      expect(client.expire).toHaveBeenCalledWith('visitors:global', 90 * 24 * 60 * 60);
+    });
+
+    it('should skip counting crawler user agents in visitor middleware', async () => {
+      const { client } = require('../src/config/redis');
+      client.sAdd.mockClear();
+
+      const res = await request(app)
+        .get('/health')
+        .set('User-Agent', 'Googlebot/2.1 (+http://www.google.com/bot.html)');
+      expect(res.status).toBe(200);
+      expect(client.sAdd).not.toHaveBeenCalled();
+    });
+  });
 });

@@ -60,7 +60,7 @@
 
   <!-- Subheadline -->
   <text x="100" y="375" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="400" fill="#9B9690">
-    Three developer utilities in one unified tool. No accounts. Zero tracking.
+    Three developer utilities in one unified tool. No accounts. No ads.
   </text>
   <text x="100" y="410" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="400" fill="#9B9690">
     Sub-100ms Redis redirects · Encrypted file streaming · Burn-after-read pastes.

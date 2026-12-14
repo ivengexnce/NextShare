@@ -2,6 +2,7 @@ const { Router } = require('express');
 const FeedbackController = require('./feedback.controller');
 const config = require('../../config');
 const { timingSafeCompare } = require('../../shared/utils/hash');
+const { feedbackCreateLimiter } = require('../../shared/middleware/rateLimit.middleware');
 
 const router = Router();
 
@@ -15,7 +16,7 @@ const requireAdmin = (req, res, next) => {
 };
 
 // Public endpoints
-router.post('/', FeedbackController.submit);
+router.post('/', feedbackCreateLimiter, FeedbackController.submit);
 router.get('/testimonials', FeedbackController.getTestimonials);
 router.get('/issues', FeedbackController.getIssues);
 

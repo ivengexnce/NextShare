@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 
 const API_ADMIN = `${import.meta.env.VITE_API_URL || ''}/api/admin`;
 const API_FEEDBACK = `${import.meta.env.VITE_API_URL || ''}/api/feedback`;
+const API_FILES = `${import.meta.env.VITE_API_URL || ''}/api/files`;
 
 const CHART_COLORS = {
   url: '#378ADD',
@@ -315,15 +316,43 @@ export default function AdminDashboard() {
       {tab === 'files' && (
         <StatTable
           title={`All Shared Files (${data.files.length})`}
-          columns={['Code', 'Filename', 'Downloads', 'Unique Views', 'Created']}
+          columns={['Code', 'Filename', 'Type / Size', 'Downloads', 'Unique Views', 'SHA-256', 'Created', 'Action']}
           rows={[...data.files]
             .sort((a, b) => b.uniqueViews - a.uniqueViews)
             .map((f) => [
               f.code,
-              f.filename,
+              <Truncate key={`${f.code}-name`} text={f.filename} max={38} />,
+              `${f.mimeType || '—'} · ${f.size ? `${(f.size / 1024).toFixed(1)} KB` : '—'}`,
               f.downloads,
               f.uniqueViews,
+              f.sha256 ? `${f.sha256.slice(0, 10)}…` : '—',
               fmtDate(f.createdAt),
+              <button
+                key={`${f.code}-del`}
+                onClick={async () => {
+                  if (!window.confirm(`Permanently delete file "${f.filename}" (${f.code})?`)) return;
+                  try {
+                    const res = await fetch(`${API_FILES}/${encodeURIComponent(f.code)}`, {
+                      method: 'DELETE',
+                      headers: { 'x-admin-secret': secret },
+                    });
+                    if (res.ok) fetchStats(secret);
+                  } catch (err) {
+                    console.error(err);
+                  }
+                }}
+                style={{
+                  padding: '3px 8px',
+                  borderRadius: '4px',
+                  background: 'transparent',
+                  color: '#EF4444',
+                  border: '1px solid rgba(239, 68, 68, 0.25)',
+                  fontSize: '11px',
+                  cursor: 'pointer',
+                }}
+              >
+                Delete
+              </button>,
             ])}
         />
       )}
@@ -473,7 +502,7 @@ function EngagementChart({ data }) {
           </div>
         </div>
         <div>
-          <div style={{ fontSize: '11px', color: '#6B7280' }}>Global IP Cache</div>
+          <div style={{ fontSize: '11px', color: '#6B7280' }}>Anonymized Visitors (90d TTL)</div>
           <div style={{ fontSize: '24px', fontWeight: 700, color: CHART_COLORS.visitor, fontFamily: 'monospace' }}>
             {data.globalVisitors.toLocaleString()}
           </div>

@@ -1,6 +1,4 @@
-/* ─── Fonts ─────────────────────────────────────────────────────────────────── */
-
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+/* ─── Fonts loaded non-blocking via HTML <head> link ─────────────────────────── */
 
 /* ─── Design Tokens ──────────────────────────────────────────────────────────── */
 
@@ -72,6 +70,77 @@ body::before {
     pointer-events: none;
     z-index: 999;
     opacity: .4;
+}
+
+@media (max-width: 900px) {
+    body::before {
+        display: none;
+    }
+}
+
+.app-seo-intro {
+    margin-bottom: 20px;
+}
+
+.app-seo-h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--t1);
+    margin-bottom: 6px;
+}
+
+.app-seo-sub {
+    font-size: 0.9rem;
+    color: var(--t2);
+    line-height: 1.55;
+}
+
+.app-seo-guide {
+    margin-top: 32px;
+    padding: 20px 22px;
+    border: 1px solid var(--bdr);
+    border-radius: var(--r-lg);
+    background: var(--bg-1);
+}
+
+.app-seo-guide h2 {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--t1);
+    margin-bottom: 8px;
+}
+
+.app-seo-guide p {
+    font-size: 0.86rem;
+    color: var(--t2);
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.app-seo-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.app-seo-pill {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--t2);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--bdr-md);
+    background: var(--bg-2);
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.app-seo-pill:hover {
+    border-color: var(--accent-bdr);
+    color: var(--t1);
 }
 
 #root {

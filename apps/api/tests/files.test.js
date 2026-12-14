@@ -47,6 +47,19 @@ describe('Files Module & BOLA / IDOR Security', () => {
       }
     });
 
+    it('should reject disguised ELF executable disguised with allowed extension (415)', async () => {
+      const disguisedPath = path.join(__dirname, 'disguised.txt');
+      fs.writeFileSync(disguisedPath, Buffer.from([0x7f, 0x45, 0x4c, 0x46, 0x02, 0x01, 0x01, 0x00]));
+      try {
+        const res = await request(app)
+          .post('/api/files/upload')
+          .attach('file', disguisedPath);
+        expect(res.status).toBe(415);
+      } finally {
+        if (fs.existsSync(disguisedPath)) fs.unlinkSync(disguisedPath);
+      }
+    });
+
     it('should successfully upload valid file and return deleteToken (201)', async () => {
       const mockRecord = {
         shortCode: 'file123',

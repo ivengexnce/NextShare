@@ -9,6 +9,15 @@
         content="How NextShare handles your data: no accounts, open source, expiring files, optional passwords and download limits, burn-after-read pastes, anonymous visit counts, and how to report abuse." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://nextsharebymeet.vercel.app/safety" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nextsharebymeet.vercel.app/safety" />
+    <meta property="og:site_name" content="NextShare" />
+    <meta property="og:title" content="Safety &amp; Privacy — NextShare" />
+    <meta property="og:description" content="No accounts, open source, expiring files, optional passwords and download limits, burn-after-read pastes, anonymized 90-day hashed visit counts, and how to report abuse." />
+    <meta property="og:image" content="https://nextsharebymeet.vercel.app/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Safety &amp; Privacy — NextShare" />
+    <meta name="twitter:description" content="No accounts, open source, expiring files, burn-after-read pastes, and anonymized 90-day visit counts." />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -306,9 +315,9 @@
                 NextShare
             </a>
             <div class="nav-links">
-                <a class="/privacy.html" href="/Privacy">Privacy</a>
-                <a class="/terms.html" href="/Terms">Terms</a>
-                <a href="/app.html" class="btn-app">Open App →</a>
+                <a class="plain" href="/privacy">Privacy</a>
+                <a class="plain" href="/terms">Terms</a>
+                <a href="/app" class="btn-app">Open App →</a>
             </div>
         </div>
     </header>
@@ -316,14 +325,13 @@
     <main>
         <div class="badge">SAFETY &amp; PRIVACY</div>
         <h1>Safety and privacy</h1>
-        <div class="meta-date">Last updated: December 13, 2026</div>
+        <div class="meta-date">Last updated: December 14, 2026</div>
 
         <div class="card">
             <h3>The short version</h3>
-            <p>NextShare has no accounts, is open source, and lets you set an expiry, a password, a download limit, or
-                burn-after-read on what you share. It counts visits anonymously. It is <strong>not end-to-end
-                    encrypted</strong>, so do not share anything you could not afford to have seen by the person running
-                the server.</p>
+            <p>NextShare has <strong>no accounts and no ads</strong>, is open source, and lets you set an expiry, a password, a download limit, or
+                burn-after-read on what you share. It counts unique visits using keyed HMAC-SHA256 IP hashes with a 90-day retention limit. It is <strong>not end-to-end
+                    encrypted</strong>, so do not share anything you could not afford to have seen by the server operator.</p>
         </div>
 
         <section>
@@ -402,36 +410,33 @@
 
         <section>
             <h2><span class="num">07</span> How we count visits</h2>
-            <p>We count visits to show how much the service is used, and unique-visitor totals per link, paste, and
+            <p>We count visits to measure how much the service is used, and unique-visitor totals per link, paste, and
                 file. Exactly how:</p>
             <ul>
-                <li>Your IP address is combined with a secret key, hashed, and added to a counter (a Redis HyperLogLog).
-                    <strong>The app does not store IP addresses.</strong> The counter can only answer "about how many",
-                    never "who".
+                <li>Your IP address is combined with a server secret key using keyed <strong>HMAC-SHA256</strong> before hitting Redis, and added to a Redis deduplication set.
+                    <strong>Raw IP addresses are never stored in Redis visitor sets or MongoDB share records.</strong>
                 </li>
-                <li>Counts are kept as long as the link, paste, file, or site exists.</li>
-                <li>No advertising, no third-party analytics, no tracking cookies.</li>
+                <li>Visitor hash sets in Redis automatically expire after a <strong>90-day retention limit</strong> (<code>EXPIRE</code> TTL).</li>
+                <li>No accounts, no ads, no third-party analytics scripts, and no tracking cookies.</li>
             </ul>
             <ul class="limits">
-                <li>Our hosts (Vercel and Render) see your IP while serving requests and may keep it in their own logs.
+                <li>Our hosts (Vercel and Render) see your IP while serving requests and may keep it in their own HTTP logs.
                     How long is set by them, not by us.</li>
-                <li>Failed requests (errors) are written to the server log, and those log lines include the requester's
-                    IP. Retention depends on the hosting provider's log settings.</li>
-                <li>The rate limiter holds your IP in memory for up to 15 minutes to stop abuse.</li>
-                <li>The landing page loads fonts from Google Fonts, so Google receives your IP when it does.</li>
+                <li>The in-memory rate limiter holds request IPs temporarily for up to 15 minutes to stop spam and automated bot floods.</li>
+                <li>The landing page loads fonts from Google Fonts, so Google receives your IP when fetching font files.</li>
                 <li>Feedback you submit (rating, message, optional name) may be shown on the landing page once approved.
-                    We do not store your IP with it.</li>
+                    We do not store your IP with feedback submissions.</li>
             </ul>
             <p>More detail is in the <a href="/privacy">Privacy Policy</a>.</p>
         </section>
 
-        <section>
+        <section id="abuse">
             <h2><span class="num">08</span> Report abuse</h2>
             <p>Phishing, malware, copyright infringement, child exploitation material, or anything else listed in the <a
-                    href="/terms">Terms</a> send us the full NextShare link (for example <code>/s/abc12</code>,
+                    href="/terms">Terms</a>: send us the full NextShare link (for example <code>/s/abc12</code>,
                 <code>/f/abc12</code> or <code>/p/abc12</code>) and what is wrong with it.
             </p>
-            <p><strong>Email:</strong> <a href="mailto:workwithmeetmaru@gmail.com">workwithmeetmaru@gmail.com</a><br>
+            <p><strong>Abuse Email:</strong> <a href="mailto:workwithmeetmaru@gmail.com?subject=NextShare%20Abuse%20Report">workwithmeetmaru@gmail.com</a><br>
                 Please use email for anything sensitive, because GitHub issues are public. For non-sensitive reports you
                 can open an issue at <a href="https://github.com/ivengexnce/NextShare/issues" target="_blank"
                     rel="noopener">github.com/ivengexnce/NextShare/issues</a>.</p>
@@ -442,11 +447,15 @@
 
     <footer>
         <div>
-            <a href="/index.html">Home</a>
-            <a href="/app.html">Web App</a>
-            <a href="/safety.html">Safety &amp; Privacy</a>
-            <a href="/privacy.html">Privacy Policy</a>
-            <a href="/terms.html">Terms</a>
+            <a href="/">Home</a>
+            <a href="/app">Web App</a>
+            <a href="/url-shortener">URL Shortener</a>
+            <a href="/file-share">File Sharing</a>
+            <a href="/code-paste">Code Paste</a>
+            <a href="/safety">Safety &amp; Privacy</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms</a>
+            <a href="mailto:workwithmeetmaru@gmail.com?subject=NextShare%20Abuse%20Report">Report Abuse</a>
             <a href="https://github.com/ivengexnce/NextShare" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div style="margin-top:12px;">© 2026 NextShare · Built by Meet Maru · MIT License</div>

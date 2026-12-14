@@ -33,8 +33,10 @@ const ALLOWED_EXTENSIONS = new Set([
 
 // ─── Blocked Executable Extensions ─────────────────────────────────────────────
 const BLOCKED_EXTENSIONS = new Set([
-  '.exe', '.bat', '.cmd', '.ps1', '.vbs', '.msi', '.dll', '.com', '.scr',
-  '.jar', '.apk', '.iso', '.dmg', '.pif', '.application', '.gadget', '.wsf', '.cpl', '.reg',
+  '.exe', '.bat', '.cmd', '.ps1', '.vbs', '.vbe', '.jse', '.ws', '.wsh', '.hta',
+  '.msi', '.dll', '.com', '.scr', '.jar', '.apk', '.iso', '.dmg', '.pif', '.lnk',
+  '.scf', '.sys', '.drv', '.ocx', '.deb', '.rpm', '.appimage',
+  '.application', '.gadget', '.wsf', '.cpl', '.reg',
 ]);
 
 // ─── Storage Engine ────────────────────────────────────────────────────────────

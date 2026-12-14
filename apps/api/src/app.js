@@ -8,6 +8,7 @@ const config = require('./config');
 const logger = require('./shared/utils/logger');
 const errorMiddleware = require('./shared/middleware/error.middleware');
 const visitorMiddleware = require('./shared/middleware/visitor.middleware');
+const botGuardMiddleware = require('./shared/middleware/botGuard.middleware');
 const { generalLimiter, urlRedirectLimiter, fileDownloadLimiter } = require('./shared/middleware/rateLimit.middleware');
 const ResponseFactory = require('./shared/utils/response.factory');
 
@@ -71,20 +72,20 @@ app.use(
     }),
 );
 
-// Track every visitor globally
+// Block known automated vulnerability scanners and count anonymized human visitors
+app.use(botGuardMiddleware);
 app.use(visitorMiddleware);
 
 app.use('/api', generalLimiter);
 
 app.get('/', (req, res) => {
     if (req.accepts('html')) {
-        return res.redirect(`${config.app.frontendUrl}/admin`);
+        return res.redirect(`${config.app.frontendUrl}/`);
     }
     return ResponseFactory.success(res, {
         name: 'NextShare API',
         status: 'online',
         health: '/health',
-        admin: `${config.app.frontendUrl}/admin`,
         frontend: config.app.frontendUrl,
     });
 });
@@ -97,10 +98,10 @@ app.get('/health', (_req, res) =>
     }),
 );
 
-// Redirect standalone browser visits to /admin to the frontend React admin dashboard
+// Redirect standalone browser/unauthorized visits on /admin away to the main landing page
 app.get('/admin', (req, res, next) => {
     if (req.accepts('html') || !req.headers['x-admin-secret']) {
-        return res.redirect(`${config.app.frontendUrl}/admin`);
+        return res.redirect(`${config.app.frontendUrl}/`);
     }
     next();
 });

@@ -1,11 +1,13 @@
-const { client } = require('../../config/redis');
+const { isCrawlerUserAgent, recordUniqueVisitor } = require('../utils/visitors');
 
 async function visitorMiddleware(req, _res, next) {
-    try {
-        const ip = req.ip || 'unknown';
-        await client.sAdd('visitors:global', ip);
-    } catch (_) {}
-    next();
+  try {
+    const ua = req.get('user-agent') || '';
+    if (!isCrawlerUserAgent(ua)) {
+      await recordUniqueVisitor('visitors:global', req.ip || 'unknown');
+    }
+  } catch (_) {}
+  next();
 }
 
 module.exports = visitorMiddleware;

@@ -46,6 +46,9 @@ const pasteCreateLimiter = rateLimiter(50);
 /** Admin access — 15 per 15 min per IP */
 const adminLimiter = rateLimiter(15, 15 * 60 * 1000);
 
+/** Feedback submission — 10 per 15 min per IP (anti-spam) */
+const feedbackCreateLimiter = rateLimiter(10, 15 * 60 * 1000);
+
 /** General API — fallback for unlisted routes */
 const generalLimiter = rateLimiter(100);
 
@@ -57,5 +60,6 @@ module.exports = {
   fileDownloadLimiter,
   pasteCreateLimiter,
   adminLimiter,
+  feedbackCreateLimiter,
   generalLimiter,
 };

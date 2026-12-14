@@ -1,6 +1,7 @@
 const UrlService = require('./url.service');
 const ResponseFactory = require('../../shared/utils/response.factory');
-const { client: redisClient } = require('../../config/redis');
+const { hashIp } = require('../../shared/utils/hash');
+const { recordUniqueVisitor } = require('../../shared/utils/visitors');
 
 const config = require('../../config');
 
@@ -31,7 +32,7 @@ function getBaseUrl(req) {
 
 const UrlController = {
     async shorten(req, res) {
-        const createdBy = req.ip || 'anonymous';
+        const createdBy = req.ip ? hashIp(req.ip, config.app.ipHashSecret) : 'anonymous';
         const baseUrl = getBaseUrl(req);
         const result = await UrlService.shorten(req.body, createdBy, baseUrl);
         return ResponseFactory.success(res, result, 'Short link created', 201);
@@ -40,8 +41,7 @@ const UrlController = {
     async redirect(req, res) {
         const { code } = req.params;
         const originalUrl = await UrlService.resolve(code);
-        const ip = req.ip || 'unknown';
-        redisClient.sAdd(`visitors:url:${code}`, ip).catch(() => {});
+        recordUniqueVisitor(`visitors:url:${code}`, req.ip || 'unknown');
         return ResponseFactory.redirect(res, originalUrl);
     },
 

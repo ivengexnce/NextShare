@@ -23,10 +23,11 @@ describe('Admin Module & Authorization Tests', () => {
   });
 
   describe('GET /admin browser access', () => {
-    it('should redirect browser visits to React frontend admin dashboard on GET /admin', async () => {
+    it('should redirect browser visits on GET /admin away to public frontend home', async () => {
       const res = await request(app).get('/admin').set('Accept', 'text/html');
       expect(res.status).toBe(302);
-      expect(res.headers.location).toMatch(/\/admin$/);
+      expect(res.headers.location).not.toMatch(/\/admin$/);
+      expect(res.headers.location).toMatch(/\/$/);
     });
   });
 

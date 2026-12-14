@@ -1,6 +1,7 @@
 const FilesService = require('./files.service');
 const ResponseFactory = require('../../shared/utils/response.factory');
-const { client: redisClient } = require('../../config/redis');
+const { hashIp } = require('../../shared/utils/hash');
+const { recordUniqueVisitor } = require('../../shared/utils/visitors');
 const config = require('../../config');
 
 function getBaseUrl(req) {
@@ -30,7 +31,7 @@ function getBaseUrl(req) {
 
 const FilesController = {
     async upload(req, res) {
-        const uploadedBy = req.ip || 'anonymous';
+        const uploadedBy = req.ip ? hashIp(req.ip, config.app.ipHashSecret) : 'anonymous';
         const baseUrl = getBaseUrl(req);
         const result = await FilesService.registerUpload(req.file, req.body, uploadedBy, baseUrl);
         return ResponseFactory.success(res, result, 'File uploaded successfully', 201);
@@ -41,8 +42,7 @@ const FilesController = {
         const password = req.headers['x-file-password'] || req.query.password;
         const { filePath, originalName, mimeType, size, sha256 } = await FilesService.resolveDownload(code, password);
 
-        const ip = req.ip || 'unknown';
-        redisClient.sAdd(`visitors:file:${code}`, ip).catch(() => {});
+        recordUniqueVisitor(`visitors:file:${code}`, req.ip || 'unknown');
 
         res.setHeader('Content-Type', mimeType);
         res.setHeader('Content-Length', size);

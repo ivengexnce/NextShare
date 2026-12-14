@@ -6,8 +6,8 @@
 
 # 🔗 NextShare — Open Source URL Shortener, File Sharing & Code Paste Tool
 
-**Share links, files & code. Instantly.** No accounts. No tracking.
-A free, self-hostable alternative to Bitly, WeTransfer, and Pastebin — three dev tools in one app.
+**Share links, files & code. Instantly.** No accounts. No ads.
+A free, open-source alternative to Bitly, WeTransfer, and Pastebin — three dev tools in one app.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-nextsharebymeet.vercel.app-00FFB3?style=for-the-badge&labelColor=0d1117)](https://nextsharebymeet.vercel.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge&labelColor=0d1117)](LICENSE)
@@ -24,9 +24,10 @@ A free, self-hostable alternative to Bitly, WeTransfer, and Pastebin — three d
 
 ## 📌 Why NextShare?
 
-Most link-shortener and file-sharing tools are closed-source SaaS products with accounts, paywalls, and tracking. **NextShare** skips all of that:
+Most link-shortener and file-sharing tools are closed-source SaaS products with accounts, paywalls, and ad trackers. **NextShare** skips all of that:
 
-- 🚫 **No accounts, no tracking** — use it instantly, no sign-up wall
+- 🚫 **No accounts, no ads** — use every tool instantly without sign-up walls or third-party ad pixels
+- 🔒 **Safety & transparency** — open source ([Safety & Privacy policy](https://nextsharebymeet.vercel.app/safety)), auto-expiring files, optional passwords, and burn-after-read pastes
 - 🆓 **Zero licensing cost** — MIT licensed, self-host anywhere
 - ⚡ **Sub-100ms redirects** — Redis-backed, MongoDB for durability
 - 📴 **Works offline** — installable PWA with background sync
@@ -106,8 +107,26 @@ Most link-shortener and file-sharing tools are closed-source SaaS products with 
 | | |
 |---|---|
 | 🌐 Landing Page | [nextsharebymeet.vercel.app](https://nextsharebymeet.vercel.app/) |
-| 🧰 App | [nextsharebymeet.vercel.app/app](https://nextsharebymeet.vercel.app/app) |
+| 🧰 Full App | [nextsharebymeet.vercel.app/app](https://nextsharebymeet.vercel.app/app) |
+| 🔗 URL Shortener | [nextsharebymeet.vercel.app/url-shortener](https://nextsharebymeet.vercel.app/url-shortener) |
+| 📁 File Sharing | [nextsharebymeet.vercel.app/file-share](https://nextsharebymeet.vercel.app/file-share) |
+| 📝 Code Paste | [nextsharebymeet.vercel.app/code-paste](https://nextsharebymeet.vercel.app/code-paste) |
+| 🛡️ Safety & Privacy | [nextsharebymeet.vercel.app/safety](https://nextsharebymeet.vercel.app/safety) |
 | ⚙️ API | Hosted on Render |
+
+---
+
+## 🛡️ Safety & Privacy
+
+Full policy: **[nextsharebymeet.vercel.app/safety](https://nextsharebymeet.vercel.app/safety)**
+
+- **No accounts:** Zero signups, emails, or user profiles. File uploads return a private **delete token** so you can manually remove content anytime.
+- **Open source:** Inspect or self-host the entire codebase under the MIT License at [github.com/ivengexnce/NextShare](https://github.com/ivengexnce/NextShare).
+- **Auto-expiring shares:** Files expire in **1–30 days**; pastes support presets from **10 minutes to 30 days**; short links support configurable expiry.
+- **File protection & abuse filtering:** Optional salted **Scrypt** password protection, **download limits (1–1,000)**, executable extension blocking, and magic-byte binary signature checks.
+- **Burn-after-read pastes:** Bypass Redis caching and atomically destroy content upon first retrieval. (Note: links and files are transmitted over HTTPS, not end-to-end encrypted on disk.)
+- **No ads, honest visit counting:** No ad networks or tracking cookies. Unique visits are counted using **keyed HMAC-SHA256 IP hashes** in Redis with an automatic **90-day retention TTL** — raw IPs are not stored in Redis visitor sets or MongoDB share records.
+- **Report abuse:** Email **[workwithmeetmaru@gmail.com](mailto:workwithmeetmaru@gmail.com?subject=NextShare%20Abuse%20Report)** with the full share URL (`/s/code`, `/f/code`, or `/p/code`) for prompt takedown, or open a non-sensitive [GitHub Issue](https://github.com/ivengexnce/NextShare/issues).
 
 ---
 
@@ -183,14 +202,14 @@ docker compose up
 
 ## 📊 How Analytics Work
 
-Unique visitors are tracked via Redis Sets (not simple counters), giving automatic, memory-efficient deduplication:
+Unique visitors are counted using **keyed HMAC-SHA256 IP hashes** stored in Redis Sets with an automatic **90-day retention limit (`EXPIRE`)**, giving memory-efficient deduplication without storing raw IP addresses:
 
-| Redis Key | Purpose |
-|---|---|
-| `visitors:global` | All unique visitors site-wide |
-| `visitors:url:{code}` | Unique clicks per short link |
-| `visitors:paste:{code}` | Unique views per paste |
-| `visitors:file:{code}` | Unique downloads per file |
+| Redis Key | Purpose | Retention |
+|---|---|---|
+| `visitors:global` | Anonymized unique human visitors site-wide | 90-day TTL |
+| `visitors:url:{code}` | Unique clicks per short link (hashed IP) | 90-day TTL |
+| `visitors:paste:{code}` | Unique views per paste (hashed IP) | 90-day TTL |
+| `visitors:file:{code}` | Unique downloads per file (hashed IP) | 90-day TTL |
 
 **Core rule:** MongoDB is the source of truth; Redis is a speed layer. If Redis goes down, the app still works correctly — just slower.
 

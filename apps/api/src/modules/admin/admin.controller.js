@@ -46,9 +46,12 @@ const AdminController = {
             Promise.all(files.map(async (f) => ({
                 code: f.shortCode,
                 filename: f.originalName || f.filename || f.shortCode,
+                mimeType: f.mimeType || 'unknown',
+                size: f.size || 0,
                 downloads: f.downloadCount || 0,
                 uniqueViews: await safeCard(`visitors:file:${f.shortCode}`),
                 sha256: f.sha256 || null,
+                expiresAt: f.expiresAt || null,
                 createdAt: f.createdAt,
             }))),
         ]);

@@ -4,8 +4,26 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NextShare App</title>
-    <meta name="robots" content="noindex, nofollow" />
+    <title>Free URL Shortener, File Sharing &amp; Code Paste (No Account) — NextShare</title>
+    <meta name="description"
+        content="Use NextShare free online without signing up: shorten URLs with custom aliases, share files up to 50 MB with passwords and auto-expiry, and paste code with burn-after-read." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://nextsharebymeet.vercel.app/app" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nextsharebymeet.vercel.app/app" />
+    <meta property="og:site_name" content="NextShare" />
+    <meta property="og:title" content="Free URL Shortener, File Sharing &amp; Code Paste (No Account) — NextShare" />
+    <meta property="og:description"
+        content="Free URL shortener, temporary file sharing up to 50 MB, and burn-after-read code pastebin. No accounts, no ads." />
+    <meta property="og:image" content="https://nextsharebymeet.vercel.app/og-image.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free URL Shortener, File Sharing &amp; Code Paste (No Account) — NextShare" />
+    <meta name="twitter:description"
+        content="Shorten links, upload expiring files, and share burn-after-read code snippets. No accounts, no ads." />
+    <meta name="twitter:image" content="https://nextsharebymeet.vercel.app/og-image.jpg" />
+
     <meta name="theme-color" content="#0C0B0A" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -15,10 +33,50 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
     <link rel="manifest" href="/manifest.json" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+            rel="stylesheet" />
+    </noscript>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "NextShare Web App",
+      "url": "https://nextsharebymeet.vercel.app/app",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Free URL shortener, temporary file sharing up to 50 MB, and burn-after-read code pastebin with no account required."
+    }
+    </script>
 </head>
 
-<body>
-    <div id="root"></div>
+<body style="background:#0C0B0A;color:#F0EDE8;">
+    <div id="root">
+        <main style="max-width:760px;margin:0 auto;padding:48px 24px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;">
+            <h1>Free URL shortener, file sharing and code paste, no account</h1>
+            <p style="color:#9B9690;margin-top:10px;line-height:1.6;">
+                Shorten links with custom codes, share files up to 50 MB with expiry and optional passwords, or create
+                syntax-highlighted burn-after-read code pastes — no sign-up and no ads.
+            </p>
+            <nav style="margin-top:16px;display:flex;gap:14px;flex-wrap:wrap;">
+                <a href="/url-shortener" style="color:#818CF8;">URL Shortener</a>
+                <a href="/file-share" style="color:#818CF8;">File Sharing</a>
+                <a href="/code-paste" style="color:#818CF8;">Code Paste</a>
+                <a href="/safety" style="color:#818CF8;">Safety &amp; Privacy</a>
+                <a href="/privacy" style="color:#818CF8;">Privacy</a>
+                <a href="/terms" style="color:#818CF8;">Terms</a>
+            </nav>
+        </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
 </body>
 

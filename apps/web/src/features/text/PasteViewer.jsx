@@ -103,7 +103,15 @@ export default function PasteViewer({ code }) {
         <div><div style={{ fontSize: '.62rem', fontWeight: 700, color: 'var(--t3)' }}>CREATED</div><div style={{ fontFamily: 'monospace', fontSize: '.78rem' }}>{new Date(paste.createdAt).toLocaleDateString()}</div></div>
       </div>
 
-      <button className="btn-primary" style={{ marginTop: '1.5rem' }} onClick={() => window.location.href = '/'}>← Create your own paste</button>
+      <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center', marginTop: '1.5rem' }}>
+        <button className="btn-primary" onClick={() => window.location.href = '/code-paste'}>← Create your own paste</button>
+        <a
+          href={`mailto:workwithmeetmaru@gmail.com?subject=${encodeURIComponent(`NextShare Abuse Report: /p/${paste.shortCode}`)}`}
+          style={{ fontSize: '12px', color: 'var(--t2)', textDecoration: 'underline' }}
+        >
+          Report abuse
+        </a>
+      </div>
     </>
   ));
 }

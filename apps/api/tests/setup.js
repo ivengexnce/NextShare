@@ -6,8 +6,10 @@ const mockMemoryCache = new Map();
 
 jest.mock('../src/config/redis', () => ({
   client: {
+    isOpen: true,
     sAdd: jest.fn().mockResolvedValue(1),
     sCard: jest.fn().mockResolvedValue(42),
+    expire: jest.fn().mockResolvedValue(1),
     connect: jest.fn().mockResolvedValue(),
     quit: jest.fn().mockResolvedValue(),
     on: jest.fn(),

@@ -23,6 +23,11 @@ const useStore = create((set) => ({
   // ── Active tool tab ───────────────────────────────────────────────────────
   activeTab: (() => {
     try {
+      const pathname = window.location.pathname.replace(/\/+$/, '');
+      if (pathname === '/url-shortener' || pathname === '/url-shortener.html') return 'url';
+      if (pathname === '/file-share' || pathname === '/file-share.html') return 'files';
+      if (pathname === '/code-paste' || pathname === '/code-paste.html') return 'text';
+
       const searchParam = new URLSearchParams(window.location.search).get('tab');
       const hashParam = window.location.hash.replace('#', '');
       const candidate = searchParam || hashParam;

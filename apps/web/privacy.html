@@ -6,9 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy — NextShare</title>
     <meta name="description"
-        content="NextShare Privacy Policy. We do not require accounts, do not track you, do not use analytics cookies, and automatically purge temporary files and code pastes." />
+        content="NextShare Privacy Policy. No accounts, no ads, open source, expiring files, burn-after-read pastes, and anonymized HMAC-SHA256 IP visit counts with 90-day retention." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://nextsharebymeet.vercel.app/privacy" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nextsharebymeet.vercel.app/privacy" />
+    <meta property="og:title" content="Privacy Policy — NextShare" />
+    <meta property="og:description" content="No accounts, no ads, open source, expiring files, and anonymized 90-day IP-hashed visit counting." />
+    <meta property="og:image" content="https://nextsharebymeet.vercel.app/og-image.jpg" />
 
     <!-- Favicon & Brand Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -255,43 +260,52 @@
                 NextShare
             </a>
             <div style="display:flex;gap:16px;align-items:center;">
-                <a href="/terms.html" style="color:var(--t2);text-decoration:none;font-size:0.85rem;">Terms</a>
-                <a href="/app.html" class="btn-app">Open App →</a>
+                <a href="/safety" style="color:var(--t2);text-decoration:none;font-size:0.85rem;">Safety</a>
+                <a href="/terms" style="color:var(--t2);text-decoration:none;font-size:0.85rem;">Terms</a>
+                <a href="/app" class="btn-app">Open App →</a>
             </div>
         </div>
     </header>
 
     <main>
-        <div class="badge">● STRICT PRIVACY COMMITMENT</div>
+        <div class="badge">● HONEST PRIVACY COMMITMENT</div>
         <h1>Privacy Policy</h1>
-        <div class="meta-date">Last Updated: November 12, 2026 · Effective Immediately</div>
+        <div class="meta-date">Last Updated: December 14, 2026 · Effective Immediately</div>
 
         <div class="summary-card">
-            <h3>TL;DR: The Developer Privacy Promise</h3>
-            <p>NextShare is engineered as a zero-account, zero-tracking, privacy-first developer utility. We do not
-                require signups, we do not track your browsing habits, we do not use marketing trackers or analytics
-                cookies, and all temporary shares are automatically permanently purged upon expiration.</p>
+            <h3>TL;DR: No Accounts, No Ads, Minimal Anonymized Counts</h3>
+            <p>NextShare is an open-source sharing utility with <strong>no accounts and no ads</strong>. We do not
+                require signups, run third-party ad networks, or set analytics tracking cookies. To measure aggregate usage
+                and unique views per link, our server hashes visitor IP addresses with a secret key (HMAC-SHA256) before
+                storing them in Redis sets with an automatic <strong>90-day retention limit</strong>.</p>
         </div>
 
         <section>
-            <h2><span class="num">01</span> Zero Account &amp; No Registration</h2>
+            <h2><span class="num">01</span> No Accounts &amp; No Registration</h2>
             <p>NextShare operates entirely without user accounts. You will never be asked to provide your name, email
                 address, password, phone number, or payment details. Because we do not have accounts, we have no
                 personal profiles to sell, monetize, leak, or share with data brokers.</p>
         </section>
 
         <section>
-            <h2><span class="num">02</span> Data We Collect &amp; Store</h2>
-            <p>We only store data strictly required to deliver the core sharing utilities you invoke:</p>
+            <h2><span class="num">02</span> Data We Collect &amp; How Visit Counting Works</h2>
+            <p>We only store data strictly required to operate and protect the sharing utilities:</p>
             <ul>
                 <li><strong>Shortened URLs:</strong> Original destination URL, custom or generated short code, click
                     count, and optional expiration timestamp.</li>
-                <li><strong>Shared Files:</strong> Encrypted file payload, original file name, MIME type, file size,
-                    optional password hash (Scrypt), download counter, and expiration date.</li>
+                <li><strong>Shared Files:</strong> Uploaded file payload (transmitted over HTTPS; checked against
+                    blocked executable types and binary signatures; not end-to-end encrypted on disk), original file
+                    name, MIME type, file size, SHA-256 checksum, optional password hash (Scrypt), download counter, and
+                    expiration date.</li>
                 <li><strong>Code Pastes:</strong> Code snippet, language syntax tag, optional title, view count,
                     expiration window, and burn-after-read status.</li>
+                <li><strong>Anonymized Visit Counting (90-Day TTL):</strong> When a request reaches our API, your IP
+                    address is combined with a server secret and hashed using <strong>HMAC-SHA256</strong> before
+                    being added to Redis deduplication sets to count approximate unique visitors. Raw IP addresses are
+                    not stored in Redis visitor sets or MongoDB share records, and all Redis visitor sets expire
+                    automatically after <strong>90 days</strong>.</li>
                 <li><strong>User Feedback (Optional):</strong> If you submit feedback, we record your star rating,
-                    optional review comment, optional display name, and tool tag to improve the service.</li>
+                    review message, optional display name, and tool tag without saving your IP address.</li>
             </ul>
         </section>
 
@@ -345,18 +359,21 @@
                 immediate scrubbing at:</p>
             <div class="code-box">
                 Project Maintainer : Meet Maru
-                GitHub Repository : https://github.com/ivengexnce/NextShare
-                Security &amp; Abuse : https://github.com/ivengexnce/NextShare/issues
+                Abuse &amp; Takedowns  : workwithmeetmaru@gmail.com
+                Safety Page        : https://nextsharebymeet.vercel.app/safety
+                GitHub Repository  : https://github.com/ivengexnce/NextShare
             </div>
         </section>
     </main>
 
     <footer>
         <div>
-            <a href="/index.html">Home</a>
-            <a href="/app.html">Web App</a>
-            <a href="/terms.html">Terms &amp; Conditions</a>
-            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/">Home</a>
+            <a href="/app">Web App</a>
+            <a href="/safety">Safety &amp; Privacy</a>
+            <a href="/terms">Terms &amp; Conditions</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="mailto:workwithmeetmaru@gmail.com?subject=NextShare%20Abuse%20Report">Report Abuse</a>
             <a href="https://github.com/ivengexnce/NextShare" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div style="margin-top:12px;">© 2026 NextShare · Built by Meet Maru · MIT License</div>

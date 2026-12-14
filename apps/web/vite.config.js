@@ -6,10 +6,24 @@ import { dirname, resolve } from 'path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const rewriteMiddleware = (req, _res, next) => {
+const rewriteMiddleware = (req, res, next) => {
     const [path, query] = (req.url || '').split('?');
-    if (/^\/(app|admin|paste|p)(\/.*)?$/.test(path)) {
+    if (path === '/admin' || path.startsWith('/admin/')) {
+        res.statusCode = 302;
+        res.setHeader('Location', '/');
+        res.end();
+        return;
+    }
+    if (/^\/(app|ns-panel-8x4k|paste|p)(\/.*)?$/.test(path)) {
         req.url = '/app.html' + (query ? '?' + query : '');
+    } else if (/^\/url-shortener\/?$/.test(path)) {
+        req.url = '/url-shortener.html' + (query ? '?' + query : '');
+    } else if (/^\/file-share\/?$/.test(path)) {
+        req.url = '/file-share.html' + (query ? '?' + query : '');
+    } else if (/^\/code-paste\/?$/.test(path)) {
+        req.url = '/code-paste.html' + (query ? '?' + query : '');
+    } else if (/^\/safety\/?$/.test(path)) {
+        req.url = '/safety.html';
     } else if (/^\/privacy\/?$/.test(path)) {
         req.url = '/privacy.html';
     } else if (/^\/terms\/?$/.test(path)) {
@@ -55,7 +69,8 @@ export default defineConfig({
                     /^\/f\/.*/,
                     /^\/d\/.*/,
                     /^\/api\/.*/,
-                    /^\/admin\/.*/,
+                    /^\/admin.*/,
+                    /^\/ns-panel-8x4k.*/,
                     /^\/p\/.*/,
                     /^\/paste\/.*/,
                     /^\/privacy\/.*/,
@@ -80,6 +95,10 @@ export default defineConfig({
             input: {
                 app: resolve(__dirname, 'app.html'),
                 landing: resolve(__dirname, 'index.html'),
+                urlShortener: resolve(__dirname, 'url-shortener.html'),
+                fileShare: resolve(__dirname, 'file-share.html'),
+                codePaste: resolve(__dirname, 'code-paste.html'),
+                safety: resolve(__dirname, 'safety.html'),
                 privacy: resolve(__dirname, 'privacy.html'),
                 terms: resolve(__dirname, 'terms.html'),
             },
@@ -89,7 +108,6 @@ export default defineConfig({
         port: 5173,
         proxy: {
             '/api': { target: 'http://localhost:3001', changeOrigin: true },
-            '/admin/stats': { target: 'http://localhost:3001', changeOrigin: true },
             '/s/': { target: 'http://localhost:3001', changeOrigin: true },
             '/r/': { target: 'http://localhost:3001', changeOrigin: true },
             '/f/': { target: 'http://localhost:3001', changeOrigin: true },

@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NextShare — URL Shortener, File Sharing &amp; Pastebin</title>
+    <title>NextShare: Free URL Shortener, File Sharing &amp; Code Paste (No Account)</title>
     <meta name="description"
-        content="Share links, files, and code instantly with NextShare. Free URL shortener, secure file sharing, and burn-after-read code pastes. No accounts needed." />
+        content="Free URL shortener, temporary file sharing up to 50MB, and burn-after-read code pastebin. No accounts, no ads, open source, backed by Redis &amp; MongoDB." />
     <meta name="keywords"
         content="url shortener, file sharing, code paste, pastebin, burn after read, developer sharing tools, temporary file upload, open source share, nextshare, meet maru" />
     <meta name="author" content="Meet Maru" />
@@ -29,9 +29,9 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://nextsharebymeet.vercel.app/" />
     <meta property="og:site_name" content="NextShare" />
-    <meta property="og:title" content="NextShare — URL Shortener, File Sharing &amp; Pastebin" />
+    <meta property="og:title" content="NextShare: Free URL Shortener, File Sharing &amp; Code Paste (No Account)" />
     <meta property="og:description"
-        content="Share links, files, and code in seconds. Open source, zero tracking, sub-100ms Redis caching, and offline-capable PWA." />
+        content="Free URL shortener, temporary file sharing up to 50MB, and code pastebin. No accounts, no ads, open source, sub-100ms Redis caching, and offline PWA." />
     <meta property="og:image" content="https://nextsharebymeet.vercel.app/og-image.jpg" />
     <meta property="og:image:secure_url" content="https://nextsharebymeet.vercel.app/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -45,9 +45,9 @@
     <meta name="twitter:site" content="@nextshare" />
     <meta name="twitter:creator" content="@meetmaru" />
     <meta name="twitter:url" content="https://nextsharebymeet.vercel.app/" />
-    <meta name="twitter:title" content="NextShare — URL Shortener, File Sharing &amp; Pastebin" />
+    <meta name="twitter:title" content="NextShare: Free URL Shortener, File Sharing &amp; Code Paste (No Account)" />
     <meta name="twitter:description"
-        content="Share links, files, and code in seconds. Open source, zero tracking, sub-100ms Redis caching." />
+        content="Free URL shortener, temporary file sharing, and burn-after-read code pastebin. No accounts, no ads, open source." />
     <meta name="twitter:image" content="https://nextsharebymeet.vercel.app/og-image.jpg" />
     <meta name="twitter:image:src" content="https://nextsharebymeet.vercel.app/og-image.jpg" />
     <meta name="twitter:image:alt" content="NextShare Developer Platform Preview" />
@@ -80,13 +80,18 @@
         })();
     </script>
 
-    <!-- Performance & Font Preconnects -->
+    <!-- Performance & Non-Blocking Font Preconnects -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+            rel="stylesheet">
+    </noscript>
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -98,7 +103,7 @@
           "@id": "https://nextsharebymeet.vercel.app/#website",
           "url": "https://nextsharebymeet.vercel.app/",
           "name": "NextShare",
-          "description": "Developer sharing tools: URL shortener, encrypted file sharing, and burn-after-read code pastebin.",
+          "description": "Developer sharing tools: URL shortener, temporary file sharing, and burn-after-read code pastebin.",
           "publisher": {
             "@id": "https://nextsharebymeet.vercel.app/#person"
           },
@@ -148,7 +153,7 @@
               "name": "What is NextShare and why should I use it over commercial sharing tools?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "NextShare is an open-source, privacy-first developer sharing suite combining custom URL shortening with sub-100ms Redis caching, client-side encrypted file sharing up to 50MB, and a syntax-highlighted code pastebin. Unlike commercial utilities like Bitly or WeTransfer, NextShare requires no registration, displays zero ads, collects no tracking cookies, and never places limits behind paywalls."
+                "text": "NextShare is an open-source developer sharing suite combining custom URL shortening with sub-100ms Redis caching, password-protected file sharing up to 50MB, and a syntax-highlighted code pastebin. Unlike commercial utilities like Bitly or WeTransfer, NextShare requires no registration, displays no ads, sets no third-party tracking cookies, and never places limits behind paywalls."
               }
             },
             {
@@ -156,7 +161,7 @@
               "name": "Do I need to sign up, provide an email, or create an account?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No account, email, or personal identity is required. NextShare is designed as a frictionless anonymous developer tool. There are zero tracking scripts, third-party analytics pixels, or login gates. When you upload a file or create a paste, a cryptographically secure private delete token is returned to you so you can permanently wipe your data at any time."
+                "text": "No account, email, or personal identity is required. NextShare has no accounts, no ads, and no third-party analytics pixels. When you upload a file, a cryptographically secure private delete token is returned to you so you can permanently remove your file at any time."
               }
             },
             {
@@ -180,7 +185,7 @@
               "name": "Does NextShare track visitors or inject ads into shortened URLs?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. NextShare never injects interstitial ads, countdown landing screens, or tracking pixels into shortened URLs. Every link performs a direct HTTP 301 redirect to the destination URL while tracking only aggregated, anonymized metrics (total clicks and approximate unique visitors) without storing personal IP addresses."
+                "text": "No ads or third-party tracking scripts are ever injected into shortened URLs. Every link redirects directly to the destination URL while counting total clicks and approximate unique visits using keyed HMAC-SHA256 IP hashes in Redis with a 90-day retention limit — raw IP addresses are not stored."
               }
             },
             {
@@ -2346,6 +2351,28 @@
             color: var(--t1);
         }
 
+        /* Skip heavy full-screen noise texture on mobile GPUs & prioritize hero LCP */
+        .hero .reveal {
+            opacity: 1;
+            transform: none;
+        }
+
+        .section,
+        .process-section,
+        .demo-section,
+        .faq-wrap,
+        .about-wrap,
+        #reviews {
+            content-visibility: auto;
+            contain-intrinsic-size: 1px 640px;
+        }
+
+        @media (max-width: 900px) {
+            body::before {
+                display: none;
+            }
+        }
+
         .reveal {
             opacity: 0;
             transform: translateY(20px);
@@ -3106,11 +3133,12 @@
             </a>
             <!-- Desktop links -->
             <div class="nav-links">
-                <a href="#features">Features</a>
-                <a href="#how-it-works">How it works</a>
-                <a href="#demo">Demo</a>
+                <a href="/url-shortener">Shorten URL</a>
+                <a href="/file-share">Share File</a>
+                <a href="/code-paste">Code Paste</a>
+                <a href="/safety">Safety</a>
                 <a href="#faq">FAQ</a>
-                <a href="https://github.com/ivengexnce" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://github.com/ivengexnce/NextShare" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="/app" class="nav-cta">Open App ↗</a>
             </div>
             <!-- Hamburger (mobile only) -->
@@ -3123,11 +3151,12 @@
     <!-- Mobile drawer -->
     <div class="nav-drawer" id="navDrawer" aria-hidden="true">
         <div class="nav-drawer-inner">
-            <a href="#features" class="drawer-link" onclick="closeDrawer()">Features</a>
-            <a href="#how-it-works" class="drawer-link" onclick="closeDrawer()">How it works</a>
-            <a href="#demo" class="drawer-link" onclick="closeDrawer()">Demo</a>
+            <a href="/url-shortener" class="drawer-link" onclick="closeDrawer()">URL Shortener</a>
+            <a href="/file-share" class="drawer-link" onclick="closeDrawer()">File Sharing</a>
+            <a href="/code-paste" class="drawer-link" onclick="closeDrawer()">Code Paste</a>
+            <a href="/safety" class="drawer-link" onclick="closeDrawer()">Safety &amp; Privacy</a>
             <a href="#faq" class="drawer-link" onclick="closeDrawer()">FAQ</a>
-            <a href="https://github.com/ivengexnce" target="_blank" rel="noopener noreferrer" class="drawer-link">GitHub
+            <a href="https://github.com/ivengexnce/NextShare" target="_blank" rel="noopener noreferrer" class="drawer-link">GitHub
                 ↗</a>
             <a href="/app" class="drawer-cta" onclick="closeDrawer()">Open App ↗</a>
         </div>
@@ -3146,7 +3175,7 @@
                 </h1>
                 <p class="hero-body reveal d2">
                     NextShare is a URL shortener, file share, and code paste — three dev tools in one app. No accounts.
-                    No tracking. Backed by Redis for sub-100ms redirects and MongoDB for durability. Works offline too.
+                    No ads. Counts visits via anonymized 90-day IP hashes. Backed by Redis for fast redirects and MongoDB for durability.
                 </p>
                 <div class="hero-actions reveal d3">
                     <a href="/app" class="btn-primary">
@@ -3243,7 +3272,7 @@
             <div class="marquee-item">PWA + Offline</div>
             <div class="marquee-item">IndexedDB queue</div>
             <div class="marquee-item">MIT License</div>
-            <div class="marquee-item">Zero tracking</div>
+            <div class="marquee-item">No ads</div>
             <div class="marquee-item">Self-hostable</div>
             <div class="marquee-item">No accounts</div>
             <div class="marquee-item">23 languages</div>
@@ -3255,7 +3284,7 @@
             <div class="marquee-item">PWA + Offline</div>
             <div class="marquee-item">IndexedDB queue</div>
             <div class="marquee-item">MIT License</div>
-            <div class="marquee-item">Zero tracking</div>
+            <div class="marquee-item">No ads</div>
             <div class="marquee-item">Self-hostable</div>
             <div class="marquee-item">No accounts</div>
             <div class="marquee-item">23 languages</div>
@@ -3784,11 +3813,11 @@
                         <div class="faq-card-body" itemscope itemprop="acceptedAnswer"
                             itemtype="https://schema.org/Answer">
                             <p itemprop="text">
-                                NextShare is an open-source, privacy-first developer sharing suite combining custom URL
-                                shortening with sub-100ms Redis caching, client-side encrypted file sharing up to 50MB,
+                                NextShare is an open-source developer sharing suite combining custom URL
+                                shortening with sub-100ms Redis caching, password-protected file sharing up to 50MB,
                                 and a syntax-highlighted code pastebin. Unlike commercial utilities like Bitly or
-                                WeTransfer, NextShare requires no registration, displays zero ads, collects no tracking
-                                cookies, and never places limits behind paywalls.
+                                WeTransfer, NextShare requires no registration, displays no ads, sets no third-party
+                                tracking cookies, and never places limits behind paywalls.
                             </p>
                         </div>
                     </article>
@@ -3803,11 +3832,10 @@
                         <div class="faq-card-body" itemscope itemprop="acceptedAnswer"
                             itemtype="https://schema.org/Answer">
                             <p itemprop="text">
-                                No account, email, or personal identity is required. NextShare is designed as a
-                                frictionless anonymous developer tool. There are zero tracking scripts, third-party
-                                analytics pixels, or login gates. When you upload a file or create a paste, a
+                                No account, email, or personal identity is required. NextShare has no accounts, no ads,
+                                and no third-party analytics pixels or login gates. When you upload a file, a
                                 cryptographically secure private delete token is returned to you so you can permanently
-                                wipe your data at any time.
+                                remove your data at any time. See our <a href="/safety" style="color:#818CF8;text-decoration:underline;">Safety &amp; Privacy</a> page for full details.
                             </p>
                         </div>
                     </article>
@@ -3862,10 +3890,10 @@
                         <div class="faq-card-body" itemscope itemprop="acceptedAnswer"
                             itemtype="https://schema.org/Answer">
                             <p itemprop="text">
-                                No. NextShare never injects interstitial ads, countdown landing screens, or tracking
-                                pixels into shortened URLs. Every link performs a direct HTTP 301 redirect to the
-                                destination URL while tracking only aggregated, anonymized metrics (total clicks and
-                                approximate unique visitors) without storing personal IP addresses.
+                                No ads or third-party tracking scripts are ever injected into shortened URLs. Every link
+                                performs a direct redirect to the destination URL while counting total clicks and
+                                approximate unique visits using keyed HMAC-SHA256 IP hashes in Redis with a 90-day
+                                retention limit — raw IP addresses are never stored.
                             </p>
                         </div>
                     </article>
@@ -4451,7 +4479,7 @@
                                 <span class="cf-card-tool-tag">🔗 URL Shortener</span>
                             </div>
                             <div class="cf-stars">★★★★★</div>
-                            <p class="cf-card-msg">Sub-100ms Redis redirects with zero tracking pixels or account gates.
+                            <p class="cf-card-msg">Sub-100ms Redis redirects with no ads, no popups, or account gates.
                                 Replaced Bitly completely across our webhook endpoints. Fast, reliable, and clean.</p>
                         </div>
                         <div class="cf-card-footer">
@@ -4514,7 +4542,7 @@
                                 <span class="cf-card-tool-tag">📁 File Share</span>
                             </div>
                             <div class="cf-stars">★★★★★</div>
-                            <p class="cf-card-msg">Password-protected client-side encrypted files with download limits
+                            <p class="cf-card-msg">Password-protected temporary files with download limits
                                 and auto-expiration TTLs. Exactly what developer tooling should look like.</p>
                         </div>
                         <div class="cf-card-footer">
@@ -4545,7 +4573,7 @@
                                 <span class="cf-card-tool-tag">✨ NextShare</span>
                             </div>
                             <div class="cf-stars">★★★★★</div>
-                            <p class="cf-card-msg">Zero third-party trackers, zero ads, zero accounts. Clean aesthetics
+                            <p class="cf-card-msg">No third-party ad networks, no ads, no accounts. Clean aesthetics
                                 with dark mode done right. Hands down the smoothest sharing stack.</p>
                         </div>
                         <div class="cf-card-footer">
@@ -4982,12 +5010,15 @@
                         rel="noopener noreferrer">Meet Maru</a> · MIT License</div>
             </div>
             <div class="footer-links">
-                <a href="https://github.com/ivengexnce" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="/url-shortener">URL Shortener</a>
+                <a href="/file-share">File Sharing</a>
+                <a href="/code-paste">Code Paste</a>
+                <a href="/safety">Safety &amp; Privacy</a>
+                <a href="/privacy">Privacy</a>
+                <a href="/terms">Terms</a>
+                <a href="mailto:workwithmeetmaru@gmail.com?subject=NextShare%20Abuse%20Report">Report Abuse</a>
+                <a href="https://github.com/ivengexnce/NextShare" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://linkedin.com/in/meetmaru149" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                <a href="#features">Features</a>
-                <a href="#how-it-works">How it works</a>
-                <a href="#demo">Demo</a>
-                <a href="#faq">FAQ</a>
             </div>
         </footer>
     </div>

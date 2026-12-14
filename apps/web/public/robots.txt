@@ -1,19 +1,25 @@
 # robots.txt for https://nextsharebymeet.vercel.app/
 User-agent: *
 
-# Block the app UI - nothing useful for search visitors
-Disallow: /app
-Disallow: /app/
+# Allow landing, interactive app, dedicated tool pages, and safety/legal pages
+Allow: /
+Allow: /app
+Allow: /url-shortener
+Allow: /file-share
+Allow: /code-paste
+Allow: /safety
+Allow: /privacy
+Allow: /terms
 
-# Block short link redirects - these are transient, not content
+# Block ephemeral dynamic links - not indexable
 Disallow: /s/
-
-# Block file and paste routes - dynamic, not indexable
+Disallow: /r/
 Disallow: /f/
+Disallow: /d/
 Disallow: /p/
 Disallow: /paste/
 
-# Block admin and API
+# Block admin and API endpoints
 Disallow: /admin
 Disallow: /api/
 

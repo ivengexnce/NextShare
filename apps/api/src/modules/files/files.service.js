@@ -23,6 +23,30 @@ const uploadOptionsSchema = Joi.object({
     password: Joi.string().min(4).max(72).optional(),
 });
 
+// ─── Magic-Byte Executable Check ──────────────────────────────────────────────
+function isExecutableBinary(buffer) {
+    if (!buffer || buffer.length < 4) return false;
+    // ELF binary (Linux/Unix): 0x7F 'E' 'L' 'F'
+    if (buffer[0] === 0x7f && buffer[1] === 0x45 && buffer[2] === 0x4c && buffer[3] === 0x46) {
+        return true;
+    }
+    // Windows PE / MZ executable: 'M' 'Z' (check PE header offset at 0x3C when present)
+    if (buffer[0] === 0x4d && buffer[1] === 0x5a && buffer.length >= 64) {
+        const peOffset = buffer.readUInt32LE(0x3c);
+        if (peOffset > 0 && peOffset + 4 <= buffer.length) {
+            if (buffer[peOffset] === 0x50 && buffer[peOffset + 1] === 0x45 && buffer[peOffset + 2] === 0x00 && buffer[peOffset + 3] === 0x00) {
+                return true;
+            }
+        }
+    }
+    // Mach-O binary (macOS): 0xFEEDFACE / 0xFEEDFACF / 0xCAFEBABE
+    const magicBE = buffer.readUInt32BE(0);
+    if (magicBE === 0xfeedface || magicBE === 0xfeedfacf || magicBE === 0xcafebabe || magicBE === 0xcffaedfe || magicBE === 0xcefaedfe) {
+        return true;
+    }
+    return false;
+}
+
 // ─── Service ───────────────────────────────────────────────────────────────────
 const FilesService = {
     /**
@@ -43,6 +67,20 @@ const FilesService = {
 
         const { expiresIn, maxDownloads, password } = value;
 
+        // Inspect magic bytes for disguised executables & compute SHA-256 before hitting DB
+        let sha256 = null;
+        try {
+            const fileData = await fs.readFile(file.path);
+            if (isExecutableBinary(fileData)) {
+                await fs.unlink(file.path).catch(() => {});
+                throw new AppError('Executable binaries disguised as other file types are not permitted', ErrorCodes.INVALID_FILE_TYPE, 415);
+            }
+            sha256 = hashFile(fileData);
+        } catch (err) {
+            if (err instanceof AppError) throw err;
+            // non-fatal if file stream couldn't be read for hash
+        }
+
         // Generate unique short code
         let shortCode;
         let attempts = 0;
@@ -59,15 +97,6 @@ const FilesService = {
         const deleteToken = `${generateToken()}${generateToken()}`;
         const deleteTokenHash = hashToken(deleteToken);
         const passwordHash = password ? hashPassword(password) : null;
-
-        // Compute cryptographic SHA-256 integrity hash of uploaded file
-        let sha256 = null;
-        try {
-            const fileData = await fs.readFile(file.path);
-            sha256 = hashFile(fileData);
-        } catch {
-            // non-fatal if file stream couldn't be read for hash
-        }
 
         const record = await FilesRepository.create({
             shortCode,
