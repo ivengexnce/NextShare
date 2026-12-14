@@ -142,18 +142,18 @@ export default function UrlShortener() {
 
         <form onSubmit={handleSubmit} className="form-stack">
           <div className="field">
-            <label className="label">URL <span className="required">*</span></label>
-            <input className="input" type="url" placeholder="https://example.com/very/long/path..." value={form.originalUrl} onChange={(e) => setForm({ ...form, originalUrl: e.target.value })} required autoFocus />
+            <label htmlFor="url-original-input" className="label">URL <span className="required">*</span></label>
+            <input id="url-original-input" name="originalUrl" className="input" type="url" placeholder="https://example.com/very/long/path..." value={form.originalUrl} onChange={(e) => setForm({ ...form, originalUrl: e.target.value })} required autoFocus />
           </div>
 
           <div className="field-row">
             <div className="field">
-              <label className="label">Custom code</label>
-              <input className="input" placeholder="my-link" value={form.customCode} onChange={(e) => setForm({ ...form, customCode: e.target.value })} maxLength={20} />
+              <label htmlFor="url-custom-code-input" className="label">Custom code</label>
+              <input id="url-custom-code-input" name="customCode" className="input" placeholder="my-link" value={form.customCode} onChange={(e) => setForm({ ...form, customCode: e.target.value })} maxLength={20} />
             </div>
             <div className="field">
-              <label className="label">Expires in (days)</label>
-              <input className="input" type="number" min={1} max={365} placeholder="Never" value={form.expiresIn} onChange={(e) => setForm({ ...form, expiresIn: e.target.value })} />
+              <label htmlFor="url-expires-in-input" className="label">Expires in (days)</label>
+              <input id="url-expires-in-input" name="expiresIn" className="input" type="number" min={1} max={365} placeholder="Never" value={form.expiresIn} onChange={(e) => setForm({ ...form, expiresIn: e.target.value })} />
             </div>
           </div>
 

@@ -91,6 +91,9 @@ export default function TextShare() {
               </span>
             </div>
             <textarea
+              id="paste-content-input"
+              name="content"
+              aria-label="Paste code or text content"
               className="input paste-textarea" rows={10} placeholder="Paste code or text here..."
               value={form.content} onChange={set('content')} maxLength={MAX} required autoFocus
             />
@@ -98,14 +101,14 @@ export default function TextShare() {
 
           <div className="field-row">
             <div className="field">
-              <label className="label">Expires in</label>
-              <select className="input" value={form.expiresIn} onChange={set('expiresIn')}>
+              <label htmlFor="paste-expires-select" className="label">Expires in</label>
+              <select id="paste-expires-select" name="expiresIn" className="input" value={form.expiresIn} onChange={set('expiresIn')}>
                 {EXPIRY_OPTS.map((e) => (<option key={e} value={e}>{e === 'never' ? 'Never' : e}</option>))}
               </select>
             </div>
             <div className="field">
-              <label className="label">Burn mode</label>
-              <select className="input" value={form.burnMode} onChange={set('burnMode')}>
+              <label htmlFor="paste-burn-select" className="label">Burn mode</label>
+              <select id="paste-burn-select" name="burnMode" className="input" value={form.burnMode} onChange={set('burnMode')}>
                 <option value="off">No burn</option>
                 <option value="on-close">Burn when viewer closes tab</option>
                 <option value="after-views">Burn after N views</option>
@@ -115,8 +118,8 @@ export default function TextShare() {
 
           {form.burnMode === 'after-views' && (
             <div className="field">
-              <label className="label">Max views before destruction</label>
-              <input className="input" type="number" min={1} max={100} value={form.maxViews} onChange={set('maxViews')} />
+              <label htmlFor="paste-max-views-input" className="label">Max views before destruction</label>
+              <input id="paste-max-views-input" name="maxViews" className="input" type="number" min={1} max={100} value={form.maxViews} onChange={set('maxViews')} />
             </div>
           )}
 

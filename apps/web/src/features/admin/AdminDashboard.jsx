@@ -114,14 +114,25 @@ export default function AdminDashboard() {
                 {error}
               </p>
             )}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                fetchStats(input);
+              }}
+              style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}
+            >
+              <label htmlFor="admin-secret-input" style={{ fontSize: '11px', color: '#9CA3AF', fontFamily: 'monospace', letterSpacing: '0.04em' }}>
+                ADMIN SECRET KEY
+              </label>
               <input
+                id="admin-secret-input"
+                name="adminSecret"
                 className="input"
                 type="password"
+                autoComplete="current-password"
                 placeholder="Enter admin secret..."
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && fetchStats(input)}
                 style={{
                   width: '100%',
                   padding: '8px 12px',
@@ -133,8 +144,8 @@ export default function AdminDashboard() {
                 }}
               />
               <button
+                type="submit"
                 disabled={loading}
-                onClick={() => fetchStats(input)}
                 style={{
                   padding: '8px 14px',
                   background: '#6366f1',
@@ -149,7 +160,7 @@ export default function AdminDashboard() {
               >
                 {loading ? 'Verifying...' : 'Access Dashboard →'}
               </button>
-            </div>
+            </form>
           </div>
         </div>
       </div>

@@ -430,6 +430,9 @@ export default function FeedbackPrompt({ tool = 'url', label = '', page = 'app' 
           {/* Name input */}
           <div style={{ marginBottom: '10px' }}>
             <input
+              id="feedback-name-input"
+              name="feedbackName"
+              aria-label="Your name or handle"
               type="text"
               placeholder="Your name or handle (optional, defaults to Anonymous Developer)"
               value={name}
@@ -454,6 +457,9 @@ export default function FeedbackPrompt({ tool = 'url', label = '', page = 'app' 
           {/* Message input */}
           <div style={{ marginBottom: '12px' }}>
             <textarea
+              id="feedback-message-input"
+              name="feedbackMessage"
+              aria-label="Feedback or issue description"
               rows={3}
               placeholder={
                 type === 'testimonial'
