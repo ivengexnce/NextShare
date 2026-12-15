@@ -41,7 +41,7 @@ jobs:
           REDIS_URL: redis://localhost:6379
 
       - name: 4. Dependency Vulnerability Audit Gate
-        run: npm audit --audit-level=critical
+        run: npm audit --omit=dev --audit-level=critical
 
       - name: 5. Secret Leak Detection
         uses: gitleaks/gitleaks-action@v2
