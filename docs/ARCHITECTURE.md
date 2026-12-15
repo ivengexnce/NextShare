@@ -25,9 +25,9 @@
 ┌──────────────────────────────────────────────────────────────────────┐
 │  EXPRESS MIDDLEWARE STACK (Render)                                   │
 │                                                                      │
-│  helmet → cors → json → morgan → visitorMiddleware → generalLimiter  │
+│  helmet → cors → json → morgan → botGuard → visitorMiddleware        │
 │                                                                      │
-│  visitorMiddleware: sAdd('visitors:global', ip) — every request      │
+│  botGuard: 403 scanner block | visitor: sAdd HMAC-SHA256 IP (90d TTL)│
 └──────────┬──────────────────┬───────────────────────┬───────────────┘
            │                  │                       │
            ▼                  ▼                       ▼
@@ -61,14 +61,13 @@
  │  /uploads    │
  └──────────────┘
 
- ┌──────────────────────────────────────────┐
- │  Admin Module (/admin)                   │
- │                                          │
- │  admin.routes.js   — x-admin-secret auth │
- │  admin.controller  — reads mongoose +    │
- │                      Redis sCard directly│
- │                      (no service layer)  │
- └──────────────────────────────────────────┘
+ │  Admin Module (/api/admin, SPA at /ns-panel-8x4k)         │
+ │  • GET /admin returns 302 → /                             │
+ │                                                           │
+ │  admin.routes.js   — x-admin-secret auth                  │
+ │  admin.controller  — reads mongoose + Redis directly      │
+ │                      (also feedback moderation & file del)│
+ └───────────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -83,7 +82,7 @@ GET /:code
 urlRedirectLimiter
      │
      ▼
-visitorMiddleware ──► sAdd('visitors:global', ip)
+visitorMiddleware ──► sAdd('visitors:global', hashIp(ip)) [90d TTL]
      │
      ▼
 UrlController.redirect
@@ -124,10 +123,10 @@ Controller overrides nothing — frontend overrides shareUrl with window.locatio
 
 ### Admin Stats
 ```
-GET /admin/stats
+GET /api/admin/stats
      │
      ▼
-admin.routes middleware — checks x-admin-secret header
+admin.routes middleware — timing-safe x-admin-secret header check
      │
      ▼
 AdminController.stats
@@ -135,10 +134,11 @@ AdminController.stats
      ├── redis.sCard('visitors:global')
      ├── mongoose.model('Url').find() + sCard per shortCode
      ├── mongoose.model('Paste').find() + sCard per shortCode
-     └── mongoose.model('File').find() + sCard per shortCode
+     ├── mongoose.model('File').find() + sCard per shortCode
+     └── mongoose.model('Feedback').find()
      │
      ▼
-res.json({ success: true, data: { globalVisitors, totals, urls, pastes, files } })
+res.json({ success: true, data: { globalVisitors, totals, urls, pastes, files, feedbacks } })
 ```
 
 ---
@@ -186,31 +186,49 @@ storedName     String  disk filename (token + ext)
 originalName   String  user's original filename, max 255
 mimeType       String
 size           Number  bytes
+sha256         String  nullable, indexed    — file content checksum
 downloadCount  Number  default 0
 maxDownloads   Number  nullable (null = unlimited)
-password       String  bcrypt hash, select: false
+password       String  scrypt hash, select: false
+deleteTokenHash String sha256 token hash, select: false
 expiresAt      Date    nullable              — TTL index
 isActive       Boolean indexed
 uploadedBy     String  IP or 'anonymous'
 createdAt      Date    auto
 updatedAt      Date    auto
 
-Indexes: shortCode (unique), expiresAt (TTL sparse), isActive (single)
+Indexes: shortCode (unique), sha256, expiresAt (TTL sparse), isActive (single)
+```
+
+### Feedback
+```
+name           String  max 100, default 'Anonymous'
+message        String  required, max 2000
+type           String  enum ('testimonial' | 'issue'), indexed
+status         String  enum ('open' | 'in_progress' | 'resolved'), indexed
+approved       Boolean default false, indexed
+rating         Number  1–5, default 5
+page           String  max 200, default '/'
+ip             String  select: false
+createdAt      Date    auto
+updatedAt      Date    auto
+
+Indexes: approved+type+createdAt, type+status+createdAt
 ```
 
 ---
 
 ## Redis Key Reference
 
-| Key                     | Type   | TTL      | Contents                        |
-|-------------------------|--------|----------|---------------------------------|
-| `visitors:global`       | Set    | Forever  | All unique visitor IPs          |
-| `visitors:url:{code}`   | Set    | Forever  | Unique IPs per short URL        |
-| `visitors:paste:{code}` | Set    | Forever  | Unique IPs per paste            |
-| `visitors:file:{code}`  | Set    | Forever  | Unique IPs per file download    |
-| `url:redirect:{code}`   | String | 1 hour   | `{ originalUrl, expiresAt }`    |
-| `url:stats:{code}`      | String | 5 min    | Full stats object               |
-| `paste:{code}`          | String | 10 min   | Paste content + metadata        |
+| Key                     | Type   | TTL      | Contents                                  |
+|-------------------------|--------|----------|-------------------------------------------|
+| `visitors:global`       | Set    | 90 days  | Anonymized HMAC-SHA256 visitor hashes     |
+| `visitors:url:{code}`   | Set    | 90 days  | Anonymized hashes per short URL           |
+| `visitors:paste:{code}` | Set    | 90 days  | Anonymized hashes per paste               |
+| `visitors:file:{code}`  | Set    | 90 days  | Anonymized hashes per file download       |
+| `url:redirect:{code}`   | String | 1 hour   | `{ originalUrl, expiresAt }`              |
+| `url:stats:{code}`      | String | 5 min    | Full stats object                         |
+| `paste:{code}`          | String | 10 min   | Paste content + metadata                  |
 
 ---
 
@@ -227,6 +245,7 @@ FRONTEND_URL       required   Frontend URL (e.g. https://nextsharebymeet.vercel.
 CORS_ORIGIN        optional   Primary allowed origin
 ADMIN_SECRET       required   Random secret for admin dashboard access
 JWT_SECRET         optional   For future auth features
+IP_HASH_SECRET     optional   HMAC-SHA256 salt for visitor IP hashing (falls back to ADMIN_SECRET / JWT_SECRET)
 UPLOAD_DIR         optional   Default ./uploads
 MAX_FILE_SIZE      optional   Default 52428800 (50MB)
 RATE_LIMIT_WINDOW_MS optional  Default 900000 (15 min)
@@ -235,7 +254,9 @@ RATE_LIMIT_MAX     optional   Default 100
 
 ### Frontend (Vercel)
 ```
-VITE_API_URL       required   Backend API URL
+VITE_API_URL        required   Backend API URL
+VITE_ADMIN_PATH     optional   Hidden admin route path (default /ns-panel-8x4k)
+VITE_ADMIN_REDIRECT optional   Redirect target for /admin probes (default /)
 ```
 
 ---
@@ -279,7 +300,11 @@ NextShare/
 │   │       │   │   ├── text.service.js
 │   │       │   │   ├── text.controller.js  ← IP tracking: visitors:paste:{code}
 │   │       │   │   └── text.routes.js
-│   │       │   └── admin/             ← 2-file exception (read-only, no service layer)
+│   │       │   ├── feedback/          ← feedback, testimonials & issues
+│   │       │   │   ├── feedback.schema.js
+│   │       │   │   ├── feedback.controller.js
+│   │       │   │   └── feedback.routes.js
+│   │       │   └── admin/             ← 2-file exception (read-only + moderation)
 │   │       │       ├── admin.controller.js ← reads mongoose + Redis directly
 │   │       │       └── admin.routes.js     ← x-admin-secret middleware
 │   │       │
@@ -288,32 +313,42 @@ NextShare/
 │   │           │   ├── AppError.js
 │   │           │   └── errorCodes.js
 │   │           ├── middleware/
+│   │           │   ├── botGuard.middleware.js
 │   │           │   ├── error.middleware.js
 │   │           │   ├── rateLimit.middleware.js
 │   │           │   ├── upload.middleware.js
-│   │           │   └── visitor.middleware.js  ← sAdd('visitors:global', ip)
+│   │           │   └── visitor.middleware.js  ← 90d HMAC-SHA256 hashed IP Sets
 │   │           └── utils/
 │   │               ├── response.factory.js
 │   │               ├── hash.js
+│   │               ├── visitors.js
 │   │               └── logger.js
 │   │
-│   └── web/                           ← React + Vite frontend (Vercel)
+│   └── web/                           ← React + Vite MPA frontend (Vercel)
 │       ├── package.json               ← type: module (ESM only)
-│       ├── vite.config.js             ← MPA: landing.html + index.html
-│       ├── vercel.json                ← rewrites: /app /paste/:code /admin → SPA
-│       ├── index.html                 ← React SPA entry
-│       ├── landing.html               ← Pure HTML landing page (served at /)
+│       ├── vite.config.js             ← 8 HTML entries + /admin → / redirect
+│       ├── vercel.json                ← rewrites + /admin → / redirect
+│       ├── index.html                 ← Pure HTML landing page (served at /, 6593 lines)
+│       ├── app.html                   ← React SPA entry (/app, /p/:code, /ns-panel-8x4k)
+│       ├── url-shortener.html         ← Dedicated SEO URL shortener page
+│       ├── file-share.html            ← Dedicated SEO file share page
+│       ├── code-paste.html            ← Dedicated SEO code paste page
+│       ├── safety.html                ← Safety & Security architecture page
+│       ├── privacy.html               ← Privacy Policy page
+│       ├── terms.html                 ← Terms & Conditions page
 │       ├── public/
 │       │   ├── favicon.svg
 │       │   ├── icon-192.png
 │       │   ├── icon-512.png
-│       │   └── manifest.json
+│       │   ├── manifest.json
+│       │   ├── robots.txt
+│       │   └── sitemap.xml
 │       └── src/
-│           ├── main.jsx               ← routing: /paste/:code | everything else
-│           ├── App.jsx                ← routing: /admin | tab app
+│           ├── main.jsx               ← routing: /s,/r,/f,/d,/p,/paste or <App />
+│           ├── App.jsx                ← routing: /admin→/, /ns-panel-8x4k, /p/:code, tabs
 │           ├── features/
 │           │   ├── admin/
-│           │   │   └── AdminDashboard.jsx  ← secret-gated analytics UI
+│           │   │   └── AdminDashboard.jsx  ← secret-gated analytics + feedback/files UI
 │           │   ├── url/
 │           │   │   ├── UrlShortener.jsx
 │           │   │   └── url.api.js
@@ -324,8 +359,13 @@ NextShare/
 │           │       ├── TextShare.jsx       ← overrides shareUrl with window.location.origin
 │           │       ├── PasteViewer.jsx
 │           │       └── text.api.js
-│           ├── shared/hooks/
-│           │   └── useOffline.js      ← online/offline + background sync
+│           ├── shared/
+│           │   ├── components/
+│           │   │   └── FeedbackPrompt.jsx
+│           │   └── hooks/
+│           │       └── useOffline.js      ← online/offline + background sync
+│           ├── landing/
+│           │   └── howItWorksTimeline.js  ← legacy GSAP module (replaced inline by #ns-how-it-works-scroll)
 │           ├── store/
 │           │   ├── useStore.js        ← Zustand: isOnline, toasts, activeTab
 │           │   └── offlineDB.js       ← IndexedDB: pending queues + cache
@@ -349,11 +389,18 @@ NextShare/
 ```
 nextsharebymeet.vercel.app/
 │
-├── /                    → landing.html (pure HTML, Vite MPA)
-├── /app                 → index.html (React SPA) → App.jsx → tab app
-├── /paste/:code         → index.html → main.jsx → PasteViewer
-└── /admin               → index.html → App.jsx → AdminDashboard
-                                                   (requires x-admin-secret in header)
+├── /                    → index.html (pure HTML landing page, Vite MPA)
+├── /url-shortener       → url-shortener.html
+├── /file-share          → file-share.html
+├── /code-paste          → code-paste.html
+├── /safety              → safety.html
+├── /privacy             → privacy.html
+├── /terms               → terms.html
+├── /app                 → app.html (React SPA) → App.jsx → tab app
+├── /p/:code, /paste/:code → app.html → main.jsx → PasteViewer
+├── /ns-panel-8x4k       → app.html → App.jsx → AdminDashboard
+│                                                  (requires x-admin-secret in header)
+└── /admin, /admin/*     → 302 redirect to /
 ```
 
 ---

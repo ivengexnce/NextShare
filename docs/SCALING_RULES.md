@@ -16,7 +16,7 @@ Current Redis usage:
 - Strings: URL redirect cache, stats cache, paste cache
 - Sets: visitors:global, visitors:url:*, visitors:paste:*, visitors:file:*
 
-All visitor Sets grow forever (no TTL). At this stage, total Set memory is negligible.
+All visitor Sets store HMAC-SHA256 hashed IPs with a 90-day Redis TTL (`config.cache.visitorRetentionTtl`). At this stage, total Set memory is negligible.
 
 ---
 
@@ -70,7 +70,7 @@ If memory is acceptable, do nothing — Sets are efficient for this.
 If Sets are too large (millions of entries), switch to HyperLogLog:
 ```js
 // HyperLogLog uses ~12 KB regardless of cardinality — loses exact membership
-await client.pfAdd('visitors:global', ip);
+await client.pfAdd('visitors:global', hashedIp);
 const approxCount = await client.pfCount('visitors:global');
 ```
 Note: HyperLogLog cannot answer "has IP X visited?" — only "how many unique IPs?"
@@ -78,7 +78,7 @@ Only switch if memory forces it.
 
 ### Rule 1.5 — Admin stats endpoint too slow
 
-**Signal:** /admin/stats takes > 2s, times out
+**Signal:** /api/admin/stats takes > 2s, times out
 **Current state:** Fetches up to 1000 docs per collection + sCard per document (N+1)
 **Action:**
 ```js
@@ -92,7 +92,7 @@ await client.hSet('admin:stats:totals', {
     updatedAt: Date.now(),
 });
 ```
-Run the aggregation job every 5 minutes. /admin/stats reads from the hash.
+Run the aggregation job every 5 minutes. `/api/admin/stats` reads from the hash.
 
 ### Rule 1.6 — Log volume too high
 
@@ -153,7 +153,7 @@ horizontal scaling. Otherwise Instance A's files are invisible to Instance B.
 **Action:**
 1. Move rate limiting to load balancer layer (Nginx limit_req_zone)
 2. Add Cloudflare in front (free plan handles most DDoS)
-3. Implement IP allowlisting for /admin routes
+3. Implement IP allowlisting for `/api/admin` routes
 
 ### Rule 2.6 — File storage outgrowing local disk
 

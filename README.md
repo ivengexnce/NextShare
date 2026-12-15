@@ -236,32 +236,42 @@ NextShare/
 │   │   ├── src/
 │   │   │   ├── config/              # DB, Redis, env config
 │   │   │   ├── modules/
-│   │   │   │   ├── admin/           # Read-only analytics (controller + routes)
+│   │   │   │   ├── admin/           # Admin analytics, file inspection & feedback moderation
+│   │   │   │   ├── feedback/        # Testimonials & public issue tracker API
 │   │   │   │   ├── files/           # controller · repository · routes · schema · service
 │   │   │   │   ├── text/            # controller · repository · routes · schema · service
 │   │   │   │   └── url/             # controller · repository · routes · schema · service
 │   │   │   ├── shared/
 │   │   │   │   ├── errors/          # AppError, errorCodes
-│   │   │   │   ├── middleware/      # error, rateLimit, upload, visitor
-│   │   │   │   └── utils/           # hash, logger, response.factory
+│   │   │   │   ├── middleware/      # botGuard, error, rateLimit, upload, visitor
+│   │   │   │   └── utils/           # hash, logger, response.factory, visitors
 │   │   │   ├── app.js
 │   │   │   └── server.js
 │   │   └── package.json
 │   └── web/
-│       ├── public/                  # favicon, PWA icons, manifest
+│       ├── public/                  # favicon, PWA icons, manifest, robots.txt, sitemap.xml
 │       ├── src/
 │       │   ├── features/
-│       │   │   ├── admin/           # AdminDashboard.jsx
+│       │   │   ├── admin/           # AdminDashboard.jsx (/ns-panel-8x4k)
 │       │   │   ├── files/           # FileShare.jsx + files.api.js
 │       │   │   ├── text/            # TextShare.jsx, PasteViewer.jsx + text.api.js
 │       │   │   └── url/             # UrlShortener.jsx + url.api.js
-│       │   ├── shared/hooks/        # useOffline.js
+│       │   ├── shared/
+│       │   │   ├── components/      # FeedbackPrompt.jsx
+│       │   │   └── hooks/           # useOffline.js
 │       │   ├── store/               # useStore.js, offlineDB.js
 │       │   ├── styles/
 │       │   ├── App.jsx
 │       │   └── main.jsx
-│       ├── app.html                 # React SPA entry (mounted at /app)
+│       ├── app.html                 # React SPA entry (mounted at /app, /p/:code, /ns-panel-8x4k)
+│       ├── code-paste.html          # Dedicated SEO code paste page (/code-paste)
+│       ├── file-share.html          # Dedicated SEO file sharing page (/file-share)
 │       ├── index.html               # Static landing page (mounted at /)
+│       ├── privacy.html             # Privacy policy (/privacy)
+│       ├── safety.html              # Safety & architecture page (/safety)
+│       ├── terms.html               # Terms & conditions (/terms)
+│       ├── url-shortener.html       # Dedicated SEO URL shortener page (/url-shortener)
+│       ├── vercel.json
 │       ├── vite.config.js
 │       └── package.json
 ├── docker/

@@ -22,14 +22,16 @@ The app must work offline (PWA + IndexedDB + background sync).
 | Backend    | Node.js 20, Express 4, Mongoose 7, Redis 4                 |
 | Frontend   | React 18, Vite 4, Zustand, idb (IndexedDB)                 |
 | Storage    | MongoDB 7, Redis 7, local filesystem (/uploads)            |
-| Analytics  | Redis Sets for unique visitor tracking                     |
+| Analytics  | Redis Sets with HMAC-SHA256 hashed IPs (90-day TTL)  |
 | Deploy     | Backend → Render, Frontend → Vercel (separate deployments) |
 
 **Live URLs**
-- Landing page: `nextsharebymeet.vercel.app/`
-- App: `nextsharebymeet.vercel.app/app`
-- Admin: `nextsharebymeet.vercel.app/admin` (secret-gated, never link publicly)
-- API: Render (value in VITE_API_URL env var)
+- Landing page: `nextsharebymeet.vercel.app/` (`apps/web/index.html`)
+- Dedicated SEO tool pages: `/url-shortener`, `/file-share`, `/code-paste`
+- Trust & policy pages: `/safety`, `/privacy`, `/terms`
+- App: `nextsharebymeet.vercel.app/app` (`apps/web/app.html` React SPA)
+- Admin: `nextsharebymeet.vercel.app/ns-panel-8x4k` (secret-gated, never link publicly; `/admin` redirects `302 → /`)
+- API: Render (value in `VITE_API_URL` env var)
 
 ---
 
@@ -136,32 +138,34 @@ This ensures production domain is always used regardless of backend config.
 ### 3.1 How it works
 
 Unique visitors are tracked using Redis Sets (not counters) so deduplication
-is automatic. IPs are extracted from x-forwarded-for (Render load balancer)
-or req.ip as fallback.
+is automatic. Raw IPs are never stored: IPs from `x-forwarded-for` / `req.ip`
+are hashed via keyed HMAC-SHA256 (`hashIp`) before calling `sAdd`, with a
+90-day retention TTL (`visitorRetentionTtl = 7776000`) refreshed on keys and
+automated crawler User-Agents excluded.
 
-Global tracking runs via visitorMiddleware on every request:
+Global tracking runs via `botGuardMiddleware` → `visitorMiddleware`:
 ```js
-await client.sAdd('visitors:global', ip);
+await client.sAdd('visitors:global', hashedIp); // 90-day TTL applied
 ```
 
 Per-resource tracking runs in controllers after the main action (fire-and-forget):
 ```js
-redisClient.sAdd(`visitors:url:${code}`, ip).catch(() => {});
-redisClient.sAdd(`visitors:paste:${code}`, ip).catch(() => {});
-redisClient.sAdd(`visitors:file:${code}`, ip).catch(() => {});
+recordUniqueVisitor(`visitors:url:${code}`, req).catch(() => {});
+recordUniqueVisitor(`visitors:paste:${code}`, req).catch(() => {});
+recordUniqueVisitor(`visitors:file:${code}`, req).catch(() => {});
 ```
 
 ### 3.2 Redis key schema
 
-| Key                     | Type | Contents                       |
-|-------------------------|------|--------------------------------|
-| visitors:global         | Set  | All unique IPs ever seen       |
-| visitors:url:{code}     | Set  | Unique IPs that clicked a link |
-| visitors:paste:{code}   | Set  | Unique IPs that viewed a paste |
-| visitors:file:{code}    | Set  | Unique IPs that downloaded     |
-| url:redirect:{code}     | Str  | Cached redirect target + expiry|
-| url:stats:{code}        | Str  | Cached URL analytics           |
-| paste:{code}            | Str  | Cached paste content           |
+| Key                     | Type | Contents                                       |
+|-------------------------|------|------------------------------------------------|
+| visitors:global         | Set  | Anonymized HMAC-SHA256 visitor hashes (90d TTL)|
+| visitors:url:{code}     | Set  | Anonymized hashes per short link (90d TTL)     |
+| visitors:paste:{code}   | Set  | Anonymized hashes per paste view (90d TTL)     |
+| visitors:file:{code}    | Set  | Anonymized hashes per file download (90d TTL)  |
+| url:redirect:{code}     | Str  | Cached redirect target + expiry                |
+| url:stats:{code}        | Str  | Cached URL analytics                           |
+| paste:{code}            | Str  | Cached paste content                           |
 
 ### 3.3 Rules for visitor tracking
 
@@ -169,7 +173,7 @@ redisClient.sAdd(`visitors:file:${code}`, ip).catch(() => {});
   A Redis failure must never block the user action.
 - Per-resource tracking lives in controllers, not services.
   Services have no knowledge of visitor tracking.
-- Never add TTL to visitor Sets — they are permanent analytics data.
+- Enforce the 90-day retention TTL and HMAC-SHA256 hashing — never store raw visitor IPs.
 - Burn-after-read pastes are NEVER cached — must always hit DB.
 
 ---
@@ -197,16 +201,20 @@ if (!secret || secret !== config.app.adminSecret) {
 }
 ```
 
-- Secret stored in ADMIN_SECRET env var on Render
-- Frontend stores it in sessionStorage (cleared when browser closes)
-- Never link to /admin from any public UI
+- Secret stored in `ADMIN_SECRET` env var on Render
+- Frontend stores it in `sessionStorage` (cleared when browser closes)
+- Never link to `/ns-panel-8x4k` from any public UI (`/admin` redirects `302 → /`)
 
 ### 4.3 Frontend routing
 
 Admin is handled in App.jsx via pathname check (no React Router):
 
 ```js
-if (window.location.pathname === '/admin') {
+const ADMIN_PATH = (import.meta.env.VITE_ADMIN_PATH || '/ns-panel-8x4k').replace(/\/+$/, '');
+if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    window.location.replace(ADMIN_REDIRECT_URL); // redirects away to /
+}
+if (pathname === ADMIN_PATH) {
     return <AdminDashboard />;
 }
 ```
@@ -238,18 +246,29 @@ Burn-after-read pastes bypass cache entirely — always hit DB.
 
 ```
 main.jsx:
-  /paste/:code  → <PasteViewer code={...} />
+  /s/:code, /r/:code → redirect to backend /:code
+  /f/:code, /d/:code → redirect to backend /api/files/:code/download
+  /p/:code, /paste/:code (or ?p=/?paste=) → <PasteViewer code={...} />
   anything else → <App />
 
 App.jsx:
-  /admin        → <AdminDashboard />
-  anything else → tab-based app (URL, Files, Text)
+  /admin, /admin/* → redirect away to VITE_ADMIN_REDIRECT ('/')
+  /ns-panel-8x4k   → <AdminDashboard />
+  /p/:code, /paste/:code → <PasteViewer />
+  anything else   → tab-based app (URL, Files, Text)
 
-Vercel routing (vercel.json):
-  /             → landing.html (pure HTML, no React)
-  /app          → index.html (React SPA)
-  /paste/:code  → index.html
-  /admin        → index.html
+Vercel / Vite MPA routing (vercel.json + vite.config.js):
+  /                 → index.html (pure HTML landing page, no React)
+  /url-shortener    → url-shortener.html
+  /file-share       → file-share.html
+  /code-paste       → code-paste.html
+  /safety           → safety.html
+  /privacy          → privacy.html
+  /terms            → terms.html
+  /app              → app.html (React SPA)
+  /p/:code, /paste/:code → app.html
+  /ns-panel-8x4k    → app.html
+  /admin, /admin/*  → 302 redirect to /
 ```
 
 ### 6.2 State ownership
@@ -283,14 +302,15 @@ Order matters. Never change without understanding the implications.
 
 ```
 1. helmet()           — security headers
-2. cors()             — allows Vercel + Netlify origins dynamically
+2. cors()             — dynamic origin allowlist (Vercel + Netlify + local)
 3. express.json()     — body parsing (1mb limit)
 4. morgan()           — request logging via Winston
-5. visitorMiddleware  — global IP tracking (every request)
-6. generalLimiter     — rate limiting on /api/* routes
-7. routes             — feature routes + admin + redirect
-8. 404 handler        — catch-all
-9. errorMiddleware    — global error handler (must be last)
+5. botGuardMiddleware — blocks known vulnerability scanner user agents (403)
+6. visitorMiddleware  — anonymized HMAC-SHA256 visitor tracking (90d TTL, skips crawlers)
+7. generalLimiter     — rate limiting on /api/* routes
+8. routes             — url, files, text, feedback, admin + /s,/r,/f,/d short redirects
+9. 404 handler        — catch-all
+10. errorMiddleware   — global error handler (must be last)
 ```
 
 ---
@@ -335,7 +355,7 @@ Order matters. Never change without understanding the implications.
 | Missing await on async DB calls       | Silent undefined returns; data corruption        |
 | Growing clickLog array unboundedly    | MongoDB document exceeds 16 MB limit             |
 | Blocking shutdown without drain       | In-flight requests killed; data loss             |
-| Linking /admin publicly               | Exposes panel to discovery                       |
+| Linking `/ns-panel-8x4k` publicly     | Exposes admin panel to discovery                 |
 
 ---
 
